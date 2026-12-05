@@ -1,0 +1,572 @@
+"use client";
+
+import * as React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Send,
+  CheckCircle2,
+  AlertTriangle,
+  Loader2,
+  Mail,
+  MessageCircle,
+  Calendar,
+  Globe2,
+  ShieldCheck,
+} from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
+import {
+  leadFormSchema,
+  type LeadFormValues,
+  BUDGET_OPTIONS,
+  TIMELINE_OPTIONS,
+  SERVICE_OPTIONS,
+} from "@/lib/lead-schema";
+import { siteConfig } from "@/config/site";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input, Select, Textarea } from "@/components/ui/input";
+
+interface ContactSectionProps {
+  preselectedService?: string;
+}
+
+export function ContactSection({ preselectedService }: ContactSectionProps) {
+  const [serverResponse, setServerResponse] = React.useState<{
+    type: "success" | "unconfigured" | "error";
+    message: string;
+  } | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<LeadFormValues>({
+    resolver: zodResolver(leadFormSchema),
+    defaultValues: {
+      fullName: "",
+      businessEmail: "",
+      companyName: "",
+      websiteUrl: "",
+      country: "",
+      interestedService: preselectedService || SERVICE_OPTIONS[0],
+      estimatedBudget: BUDGET_OPTIONS[2],
+      projectTimeline: TIMELINE_OPTIONS[1],
+      projectDescription: "",
+      consentAccepted: false,
+      websiteTrap: "",
+      formLoadedAt: undefined,
+    },
+  });
+
+  React.useEffect(() => {
+    setValue("formLoadedAt", Date.now());
+  }, [setValue, serverResponse]);
+
+  React.useEffect(() => {
+    if (preselectedService) {
+      const matched = SERVICE_OPTIONS.find(
+        (opt) => opt.toLowerCase() === preselectedService.toLowerCase()
+      );
+      setValue("interestedService", matched ?? preselectedService);
+    }
+  }, [preselectedService, setValue]);
+
+  const onSubmit = async (values: LeadFormValues) => {
+    setServerResponse(null);
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+
+      const data = await response.json();
+
+      if (response.status === 503 && data?.configured === false) {
+        setServerResponse({
+          type: "unconfigured",
+          message:
+            data.error ||
+            "Lead database storage is not yet configured in environment variables. No submission was saved.",
+        });
+        return;
+      }
+
+      if (!response.ok) {
+        setServerResponse({
+          type: "error",
+          message:
+            data?.error ||
+            "Unable to submit your inquiry right now. Please review your details and try again.",
+        });
+        return;
+      }
+
+      setServerResponse({
+        type: "success",
+        message:
+          data?.message ||
+          "Thank you! Your consultation request has been securely recorded. I will review your details and reply shortly.",
+      });
+      reset({
+        fullName: "",
+        businessEmail: "",
+        companyName: "",
+        websiteUrl: "",
+        country: "",
+        interestedService: SERVICE_OPTIONS[0],
+        estimatedBudget: BUDGET_OPTIONS[2],
+        projectTimeline: TIMELINE_OPTIONS[1],
+        projectDescription: "",
+        consentAccepted: false,
+        websiteTrap: "",
+        formLoadedAt: undefined,
+      });
+    } catch {
+      setServerResponse({
+        type: "error",
+        message:
+          "A network error occurred while submitting the form. Please try again.",
+      });
+    }
+  };
+
+  const { contactLinks } = siteConfig;
+
+  return (
+    <section
+      id="contact"
+      className="bg-[#080B12] py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Left column: Strategy Call Positioning & Direct Channels */}
+          <div className="lg:col-span-5">
+            <Badge variant="indigo">Book a Strategy Call</Badge>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+              Tell Me About Your Business &amp; Automation Goals
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#94A3B8]">
+              Share your current workflow challenges, website needs, or custom
+              software scope. Every inquiry goes directly to me—Yogita Jha—so
+              we can align on realistic architecture, budget, and timeline.
+            </p>
+
+            <div className="mt-8 space-y-4">
+              <div className="glass-panel rounded-2xl p-5">
+                <div className="flex items-start gap-3">
+                  <Globe2 className="mt-0.5 h-5 w-5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+                      International Client Availability
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                      Supporting founders, agencies, and SMBs across the USA,
+                      UK, Canada, UAE, and worldwide with flexible consultation
+                      scheduling.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass-panel rounded-2xl p-5">
+                <div className="flex items-start gap-3">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#6366F1]" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+                      Direct Channels &amp; Links
+                    </h3>
+                    <div className="mt-3 space-y-2.5 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                          Email
+                        </span>
+                        {contactLinks.email.href ? (
+                          <a
+                            href={contactLinks.email.href}
+                            className="font-medium text-[#22D3EE] hover:underline"
+                          >
+                            {contactLinks.email.displayValue}
+                          </a>
+                        ) : (
+                          <span className="text-slate-400">
+                            {contactLinks.email.displayValue}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                          <GithubIcon className="h-3.5 w-3.5" />
+                          GitHub
+                        </span>
+                        <a
+                          href={contactLinks.github.href!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-[#22D3EE] hover:underline"
+                        >
+                          github.com/yogita-06
+                        </a>
+                      </div>
+
+                      {contactLinks.linkedin.href && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                            <LinkedinIcon className="h-3.5 w-3.5" />
+                            LinkedIn
+                          </span>
+                          <a
+                            href={contactLinks.linkedin.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-[#22D3EE] hover:underline"
+                          >
+                            Connect on LinkedIn
+                          </a>
+                        </div>
+                      )}
+
+                      {contactLinks.whatsapp.href && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                            WhatsApp
+                          </span>
+                          <a
+                            href={contactLinks.whatsapp.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-[#22D3EE] hover:underline"
+                          >
+                            Message on WhatsApp
+                          </a>
+                        </div>
+                      )}
+
+                      {contactLinks.booking.href && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                            Booking Link
+                          </span>
+                          <a
+                            href={contactLinks.booking.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-[#22D3EE] hover:underline"
+                          >
+                            Open Calendar
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right column: Lead Capture Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              className="glass-panel rounded-2xl p-6 sm:p-8"
+            >
+              {/* Honeypot field for bot filtering */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="websiteTrap">Leave this field empty</label>
+                <input
+                  id="websiteTrap"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  {...register("websiteTrap")}
+                />
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="fullName"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Full name <span className="text-[#22D3EE]">*</span>
+                  </label>
+                  <Input
+                    id="fullName"
+                    placeholder="Alex Morgan"
+                    autoComplete="name"
+                    {...register("fullName")}
+                  />
+                  {errors.fullName && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.fullName.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="businessEmail"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Business email <span className="text-[#22D3EE]">*</span>
+                  </label>
+                  <Input
+                    id="businessEmail"
+                    type="email"
+                    placeholder="alex@company.com"
+                    autoComplete="email"
+                    {...register("businessEmail")}
+                  />
+                  {errors.businessEmail && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.businessEmail.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="companyName"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Company name <span className="text-[#22D3EE]">*</span>
+                  </label>
+                  <Input
+                    id="companyName"
+                    placeholder="NorthStar Services LLC"
+                    autoComplete="organization"
+                    {...register("companyName")}
+                  />
+                  {errors.companyName && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.companyName.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="websiteUrl"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Website URL <span className="text-slate-400">(optional)</span>
+                  </label>
+                  <Input
+                    id="websiteUrl"
+                    type="url"
+                    placeholder="https://yourcompany.com"
+                    autoComplete="url"
+                    {...register("websiteUrl")}
+                  />
+                  {errors.websiteUrl && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.websiteUrl.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="country"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Country <span className="text-[#22D3EE]">*</span>
+                  </label>
+                  <Input
+                    id="country"
+                    placeholder="United States / UK / Canada / UAE"
+                    autoComplete="country-name"
+                    {...register("country")}
+                  />
+                  {errors.country && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.country.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="interestedService"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Interested service <span className="text-[#22D3EE]">*</span>
+                  </label>
+                  <Select
+                    id="interestedService"
+                    {...register("interestedService")}
+                  >
+                    {SERVICE_OPTIONS.map((service) => (
+                      <option key={service} value={service}>
+                        {service}
+                      </option>
+                    ))}
+                  </Select>
+                  {errors.interestedService && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.interestedService.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="estimatedBudget"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Estimated project budget{" "}
+                    <span className="text-[#22D3EE]">*</span>
+                  </label>
+                  <Select
+                    id="estimatedBudget"
+                    {...register("estimatedBudget")}
+                  >
+                    {BUDGET_OPTIONS.map((budget) => (
+                      <option key={budget} value={budget}>
+                        {budget}
+                      </option>
+                    ))}
+                  </Select>
+                  {errors.estimatedBudget && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.estimatedBudget.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="projectTimeline"
+                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  >
+                    Project timeline <span className="text-[#22D3EE]">*</span>
+                  </label>
+                  <Select
+                    id="projectTimeline"
+                    {...register("projectTimeline")}
+                  >
+                    {TIMELINE_OPTIONS.map((timeline) => (
+                      <option key={timeline} value={timeline}>
+                        {timeline}
+                      </option>
+                    ))}
+                  </Select>
+                  {errors.projectTimeline && (
+                    <p className="mt-1 text-xs text-rose-400">
+                      {errors.projectTimeline.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <label
+                  htmlFor="projectDescription"
+                  className="mb-1.5 block text-xs font-semibold text-slate-200"
+                >
+                  Project description <span className="text-[#22D3EE]">*</span>
+                </label>
+                <Textarea
+                  id="projectDescription"
+                  placeholder="Describe the manual tasks, customer inquiry flow, website goals, or software integrations you want to build..."
+                  {...register("projectDescription")}
+                />
+                {errors.projectDescription && (
+                  <p className="mt-1 text-xs text-rose-400">
+                    {errors.projectDescription.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-5">
+                <label className="flex items-start gap-3 text-xs leading-relaxed text-[#94A3B8] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 h-4 w-4 rounded border-slate-700 bg-[#080B12] accent-[#6366F1]"
+                    {...register("consentAccepted")}
+                  />
+                  <span>
+                    I consent to my submitted details being stored securely for
+                    the purpose of reviewing this project inquiry and scheduling
+                    a consultation, in line with the{" "}
+                    <a
+                      href="/privacy"
+                      className="text-[#22D3EE] underline hover:text-cyan-200"
+                    >
+                      Privacy Policy
+                    </a>
+                    .
+                  </span>
+                </label>
+                {errors.consentAccepted && (
+                  <p className="mt-1.5 text-xs text-rose-400">
+                    {errors.consentAccepted.message}
+                  </p>
+                )}
+              </div>
+
+              {serverResponse && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`mt-5 flex items-start gap-3 rounded-xl border p-4 text-xs leading-relaxed ${
+                    serverResponse.type === "success"
+                      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
+                      : serverResponse.type === "unconfigured"
+                      ? "border-amber-500/40 bg-amber-500/10 text-amber-200"
+                      : "border-rose-500/40 bg-rose-500/10 text-rose-200"
+                  }`}
+                >
+                  {serverResponse.type === "success" ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  ) : (
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                  )}
+                  <div>
+                    <p className="font-semibold">
+                      {serverResponse.type === "success"
+                        ? "Consultation Request Received"
+                        : serverResponse.type === "unconfigured"
+                        ? "Backend Database Not Configured"
+                        : "Submission Error"}
+                    </p>
+                    <p className="mt-1">{serverResponse.message}</p>
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-6">
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={isSubmitting}
+                  className="w-full"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Submitting Inquiry...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      Book a Free Strategy Call
+                    </>
+                  )}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
