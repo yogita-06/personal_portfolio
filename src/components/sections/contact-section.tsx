@@ -9,6 +9,7 @@ import {
   AlertTriangle,
   Loader2,
   Mail,
+  Phone,
   MessageCircle,
   Calendar,
   Globe2,
@@ -175,7 +176,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               <div className="glass-panel rounded-2xl p-5">
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#6366F1]" aria-hidden="true" />
-                  <div>
+                  <div className="flex-1">
                     <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
                       Direct Channels &amp; Links
                     </h3>
@@ -198,6 +199,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           </span>
                         )}
                       </div>
+
+                      {contactLinks.phone.href && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                            Phone
+                          </span>
+                          <a
+                            href={contactLinks.phone.href}
+                            className="font-medium text-[#22D3EE] hover:underline"
+                          >
+                            {contactLinks.phone.displayValue}
+                          </a>
+                        </div>
+                      )}
 
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-2 text-[#94A3B8]">
@@ -226,7 +242,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             rel="noopener noreferrer"
                             className="font-medium text-[#22D3EE] hover:underline"
                           >
-                            Connect on LinkedIn
+                            linkedin.com/in/yogita06
                           </a>
                         </div>
                       )}

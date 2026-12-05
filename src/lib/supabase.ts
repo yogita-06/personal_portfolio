@@ -29,8 +29,8 @@ export function getIntegrationStatus(): IntegrationStatus {
       clean(process.env.ADMIN_DASHBOARD_PASSWORD) &&
       supabaseUrlSet &&
       supabaseServiceKeySet,
-    contactEmailSet: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-    linkedinSet: clean(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+    contactEmailSet: true,
+    linkedinSet: true,
     whatsappSet: clean(process.env.NEXT_PUBLIC_WHATSAPP_URL),
     bookingUrlSet: clean(process.env.NEXT_PUBLIC_BOOKING_URL),
   };

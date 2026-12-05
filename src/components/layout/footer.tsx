@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MessageCircle, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MessageCircle, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { siteConfig } from "@/config/site";
 import { coreServices, seoServiceLandings } from "@/config/services";
@@ -59,6 +59,15 @@ export function Footer() {
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
+                </a>
+              )}
+              {contactLinks.phone.href && (
+                <a
+                  href={contactLinks.phone.href}
+                  aria-label="Call phone number"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-white"
+                >
+                  <Phone className="h-4 w-4" />
                 </a>
               )}
               {contactLinks.whatsapp.href && (

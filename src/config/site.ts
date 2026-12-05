@@ -18,8 +18,13 @@ const cleanEnv = (value: string | undefined): string | null => {
 const siteUrl =
   cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://yogitajha.dev";
 
-const emailAddress = cleanEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL);
-const linkedinUrl = cleanEnv(process.env.NEXT_PUBLIC_LINKEDIN_URL);
+const emailAddress =
+  cleanEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "jhayogita06@gmail.com";
+const phoneNumber =
+  cleanEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "8200728497";
+const linkedinUrl =
+  cleanEnv(process.env.NEXT_PUBLIC_LINKEDIN_URL) ??
+  "https://www.linkedin.com/in/yogita06/";
 const githubUrl =
   cleanEnv(process.env.NEXT_PUBLIC_GITHUB_URL) ?? "https://github.com/yogita-06";
 const whatsappNumber = cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_URL);
@@ -40,7 +45,7 @@ export const siteConfig = {
     jurisdiction:
       cleanEnv(process.env.NEXT_PUBLIC_LEGAL_JURISDICTION) ??
       "International Remote Consultancy",
-    contactEmail: emailAddress ?? "Configure NEXT_PUBLIC_CONTACT_EMAIL in .env",
+    contactEmail: emailAddress,
     lastUpdated: "December 2026",
   },
   navItems: [
@@ -55,15 +60,21 @@ export const siteConfig = {
   contactLinks: {
     email: {
       label: "Email",
-      href: emailAddress ? `mailto:${emailAddress}` : null,
+      href: `mailto:${emailAddress}`,
       configured: Boolean(emailAddress),
-      displayValue: emailAddress ?? "Not configured (use inquiry form)",
+      displayValue: emailAddress,
+    },
+    phone: {
+      label: "Phone",
+      href: `tel:${phoneNumber.replace(/\s+/g, "")}`,
+      configured: Boolean(phoneNumber),
+      displayValue: phoneNumber,
     },
     linkedin: {
       label: "LinkedIn",
       href: linkedinUrl,
       configured: Boolean(linkedinUrl),
-      displayValue: linkedinUrl ?? "Configure NEXT_PUBLIC_LINKEDIN_URL",
+      displayValue: linkedinUrl,
     },
     github: {
       label: "GitHub",
