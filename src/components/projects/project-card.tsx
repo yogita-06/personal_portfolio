@@ -1,9 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink, CheckCircle2 } from "lucide-react";
 import { GithubIcon } from "@/components/ui/brand-icons";
 import type { PortfolioProject, ProjectStatus } from "@/config/projects";
 import { Badge } from "@/components/ui/badge";
 import { ProjectMockup } from "@/components/projects/project-mockup";
+import TiltedCard from "@/components/react-bits/TiltedCard";
+import {
+  useMediaQuery,
+  useReducedMotionPreference,
+} from "@/hooks/use-viewport-capability";
 
 const statusVariantMap: Record<
   ProjectStatus,
@@ -17,11 +24,13 @@ const statusVariantMap: Record<
 };
 
 export function ProjectCard({ project }: { project: PortfolioProject }) {
+  const isMobile = useMediaQuery("(max-width: 767px)");
+  const reducedMotion = useReducedMotionPreference();
   const showLiveDemo = Boolean(project.liveUrl && project.liveUrlVerified);
   const showGithub = Boolean(project.githubUrl && project.githubUrlVerified);
 
-  return (
-    <article className="glass-panel glass-panel-hover flex flex-col overflow-hidden rounded-2xl">
+  const cardInner = (
+    <article className="glass-panel glass-panel-hover flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11121B]">
       <ProjectMockup variant={project.mockupVariant} title={project.title} />
 
       <div className="flex flex-1 flex-col justify-between p-6">
@@ -30,49 +39,49 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
             <Badge variant={statusVariantMap[project.status]}>
               {project.status}
             </Badge>
-            <span className="text-xs font-medium text-slate-400">
+            <span className="font-mono-tech text-[11px] font-medium text-[#A1A1AA]">
               {project.category}
             </span>
           </div>
 
-          <h3 className="mt-4 font-display text-xl font-bold text-[#F8FAFC]">
+          <h3 className="mt-4 font-display text-xl font-bold text-[#F5F5F7]">
             {project.title}
           </h3>
-          <p className="mt-1 text-xs font-medium text-[#22D3EE]">
+          <p className="mt-1 text-xs font-medium text-[#67E8F9]">
             {project.subtitle}
           </p>
 
-          <div className="mt-4 space-y-3 text-sm leading-relaxed">
-            <div className="rounded-xl border border-slate-800/80 bg-[#080B12]/70 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <div className="mt-4 space-y-2.5 text-sm leading-relaxed">
+            <div className="rounded-xl border border-white/[0.06] bg-[#050508]/80 p-3">
+              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
                 Business Problem
               </p>
-              <p className="mt-1 text-xs text-[#94A3B8]">
+              <p className="mt-1 text-xs text-[#A1A1AA]">
                 {project.businessProblem}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800/80 bg-[#080B12]/70 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
-                Proposed Solution
+            <div className="rounded-xl border border-[#8B5CF6]/20 bg-[#8B5CF6]/[0.05] p-3">
+              <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-violet-300">
+                Solution
               </p>
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 text-xs text-[#F5F5F7]/85">
                 {project.proposedSolution}
               </p>
             </div>
           </div>
 
           <div className="mt-4">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#A1A1AA]">
               Key Features
             </p>
             <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {project.features.slice(0, 6).map((feature) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-1.5 text-xs text-slate-300"
+                  className="flex items-start gap-1.5 text-xs text-[#F5F5F7]/85"
                 >
                   <CheckCircle2
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#67E8F9]"
                     aria-hidden="true"
                   />
                   <span>{feature}</span>
@@ -85,7 +94,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-slate-800 bg-[#080B12] px-2 py-0.5 text-[11px] font-medium text-[#94A3B8]"
+                className="rounded-md border border-white/[0.08] bg-[#050508] px-2 py-0.5 font-mono-tech text-[10px] font-medium text-[#A1A1AA]"
               >
                 {tech}
               </span>
@@ -93,10 +102,10 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-slate-800/80 pt-4">
+        <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-white/[0.08] pt-4">
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#4F46E5] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#4338CA]"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#6D28D9] px-3.5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5B21B6]"
           >
             View Case Study
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -107,7 +116,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#22D3EE]/40 bg-[#22D3EE]/10 px-3 py-2.5 text-xs font-semibold text-[#22D3EE] transition-colors hover:bg-[#22D3EE]/20"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#67E8F9]/40 bg-[#67E8F9]/10 px-3 py-2.5 text-xs font-semibold text-[#67E8F9] transition-colors hover:bg-[#67E8F9]/20"
             >
               Live Demo
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -120,7 +129,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} source on GitHub`}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700/80 bg-[#111827] px-3 py-2.5 text-xs font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#0A0B12] px-3 py-2.5 text-xs font-semibold text-[#F5F5F7] transition-colors hover:border-[#8B5CF6]/50"
             >
               <GithubIcon className="h-3.5 w-3.5" />
               GitHub
@@ -129,5 +138,29 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
         </div>
       </div>
     </article>
+  );
+
+  // Mobile or reduced-motion: accessible static card (no pointer tilt)
+  if (isMobile || reducedMotion) {
+    return cardInner;
+  }
+
+  return (
+    <TiltedCard
+      rotateAmplitude={6.5}
+      scaleOnHover={1.015}
+      glare={0.28}
+      glareColor="#8B5CF6"
+      shadow={0.55}
+      parallax={1.2}
+      radius="1rem"
+      containerWidth="100%"
+      containerHeight="100%"
+      showTooltip={false}
+      intro={false}
+      className="h-full"
+    >
+      {cardInner}
+    </TiltedCard>
   );
 }

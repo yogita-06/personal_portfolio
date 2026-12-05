@@ -1,266 +1,227 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Bot,
-  CalendarCheck,
-  Database,
-  BarChart3,
-  MessageSquare,
-  Workflow,
-  CheckCircle2,
-  Globe2,
-  Cpu,
-  Layers,
-} from "lucide-react";
+import { ArrowRight, Cpu, Globe2, Layers, Workflow } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { AI_CORE_NODES } from "@/components/three/AICoreScene";
+import SplitText from "@/components/react-bits/SplitText";
+import RotatingText from "@/components/react-bits/RotatingText";
+import Magnet from "@/components/react-bits/Magnet";
+import StarBorder from "@/components/react-bits/StarBorder";
+import { useReducedMotionPreference } from "@/hooks/use-viewport-capability";
 
-const orchestratorNodes = [
+const AICoreScene = dynamic(
+  () => import("@/components/three/AICoreScene"),
   {
-    id: "inquiries",
-    label: "Customer Inquiries",
-    sub: "Web, WhatsApp & Voice",
-    icon: MessageSquare,
-    accent: "text-[#22D3EE]",
-    border: "border-[#22D3EE]/35",
-    bg: "bg-[#22D3EE]/10",
-    detail: "Captures inbound requests 24/7 with zero missed messages.",
-  },
-  {
-    id: "ai-core",
-    label: "AI Qualification Engine",
-    sub: "Intent, Scope & Routing",
-    icon: Bot,
-    accent: "text-[#6366F1]",
-    border: "border-[#6366F1]/45",
-    bg: "bg-[#6366F1]/15",
-    detail: "Extracts structured needs, answers FAQs, and qualifies fit.",
-  },
-  {
-    id: "appointments",
-    label: "Appointment Booking",
-    sub: "Calendar & Confirmations",
-    icon: CalendarCheck,
-    accent: "text-emerald-400",
-    border: "border-emerald-500/35",
-    bg: "bg-emerald-500/10",
-    detail: "Offers live availability slots and sends instant reminders.",
-  },
-  {
-    id: "crm",
-    label: "CRM & Workflows",
-    sub: "Pipeline & Follow-Ups",
-    icon: Database,
-    accent: "text-indigo-300",
-    border: "border-indigo-400/35",
-    bg: "bg-indigo-500/10",
-    detail: "Syncs lead records, stages, and automated follow-up tasks.",
-  },
-  {
-    id: "analytics",
-    label: "Business Analytics",
-    sub: "Visibility & Reporting",
-    icon: BarChart3,
-    accent: "text-cyan-300",
-    border: "border-cyan-400/35",
-    bg: "bg-cyan-500/10",
-    detail: "Tracks channel performance, response flows, and pipeline health.",
-  },
-];
+    ssr: false,
+    loading: () => (
+      <div className="flex h-[300px] w-full items-center justify-center sm:h-[360px] lg:h-[400px]">
+        <div className="h-52 w-52 rounded-full border border-[#8B5CF6]/30 bg-gradient-to-br from-[#8B5CF6]/20 to-[#6366F1]/10" />
+      </div>
+    ),
+  }
+);
 
 const trustIcons = [Cpu, Layers, Workflow, Globe2];
 
 export function HeroSection() {
-  const [activeIndex, setActiveIndex] = React.useState(1);
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const [activeNodeId, setActiveNodeId] = React.useState<string | null>(
+    "ai-agents"
+  );
+  const [scrollProgress, setScrollProgress] = React.useState(0);
+  const reducedMotion = useReducedMotionPreference();
 
   React.useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % orchestratorNodes.length);
-    }, 3200);
-    return () => window.clearInterval(timer);
+    const onScroll = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const progress = Math.min(
+        1,
+        Math.max(0, -rect.top / Math.max(1, rect.height * 0.8))
+      );
+      setScrollProgress(progress);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const activeNode = orchestratorNodes[activeIndex];
+  const textOpacity = reducedMotion ? 1 : Math.max(0.25, 1 - scrollProgress * 0.75);
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative overflow-hidden border-b border-slate-800/70 bg-[#080B12] pb-20 pt-14 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24"
+      className="relative min-h-[calc(100vh-1rem)] overflow-hidden border-b border-white/[0.08] bg-[#050508] pb-16 pt-28 sm:pb-24 sm:pt-32 lg:flex lg:items-center lg:pb-24 lg:pt-28"
     >
-      {/* Subtle architectural background */}
+      {/* Subtle spatial grid */}
       <div
         aria-hidden="true"
-        className="bg-architectural-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.18)_0%,rgba(34,211,238,0.06)_45%,transparent_70%)] blur-3xl"
+        className="bg-spatial-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left column: Value proposition */}
-          <div className="lg:col-span-6 xl:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#6366F1]/35 bg-[#6366F1]/10 px-3.5 py-1.5 text-xs font-medium text-indigo-200"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#22D3EE]" aria-hidden="true" />
-              <span>
-                Yogita Jha &bull; Independent AI &amp; Full-Stack Solutions Partner
+      {/* Atmospheric light-ray beams (zero extra WebGL overhead, single hero WebGL renderer) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 h-[540px] w-[1100px] -translate-x-1/2 opacity-60 [background:conic-gradient(from_170deg_at_50%_0%,transparent_0deg,rgba(139,92,246,0.22)_18deg,transparent_36deg,rgba(103,232,249,0.12)_52deg,transparent_72deg)] blur-2xl"
+      />
+
+      {/* Ambient radial lighting fallback for mobile & all viewports */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/3 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.18)_0%,rgba(99,102,241,0.08)_42%,transparent_72%)] blur-3xl"
+      />
+
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Editorial Business Typography */}
+          <div
+            style={{ opacity: textOpacity }}
+            className="transition-opacity duration-150 lg:col-span-6 xl:col-span-7"
+          >
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-[#11121B]/80 px-4 py-1.5 backdrop-blur-md">
+              <span
+                className="h-2 w-2 shrink-0 rounded-full bg-[#67E8F9] shadow-[0_0_10px_#67E8F9]"
+                aria-hidden="true"
+              />
+              <span className="font-mono-tech text-[11px] font-medium tracking-[0.14em] text-[#A1A1AA]">
+                {siteConfig.hero.eyebrow}
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={false}
-              className="mt-6 font-display text-3xl font-bold leading-[1.1] tracking-tight text-[#F8FAFC] sm:text-5xl xl:text-[3.35rem]"
-            >
-              {siteConfig.hero.headline}
-            </motion.h1>
+            <div className="mt-6">
+              <SplitText
+                text={siteConfig.hero.headline}
+                tag="h1"
+                textAlign="left"
+                splitType="words"
+                effect="rise"
+                trigger="load"
+                from={{ opacity: 1, y: 12 }}
+                to={{ opacity: 1, y: 0 }}
+                delay={24}
+                duration={0.55}
+                threshold={0}
+                rootMargin="0px"
+                className="hero-display-title font-display font-bold tracking-tight text-[#F5F5F7]"
+              />
+            </div>
 
-            <motion.p
-              initial={false}
-              className="mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg"
-            >
+            {/* Supporting Rotating Headline */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 text-lg font-medium text-[#A1A1AA] sm:text-2xl">
+              <span>Built around</span>
+              <RotatingText
+                texts={siteConfig.hero.rotatingHeadlines}
+                effect="slide"
+                animatePresenceMode="sync"
+                rotationInterval={2800}
+                staggerDuration={0.01}
+                splitBy="words"
+                mainClassName="inline-flex rounded-lg border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 px-3 py-1 font-display font-semibold text-[#F5F5F7]"
+              />
+            </div>
+
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
               {siteConfig.hero.description}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={false}
-              className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
-            >
-              <Link
-                href="/#contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-6 text-sm font-semibold text-white shadow-[0_0_28px_-6px_rgba(99,102,241,0.8)] transition-all hover:bg-[#4338CA] hover:shadow-[0_0_32px_-4px_rgba(99,102,241,0.95)]"
-              >
-                {siteConfig.hero.primaryCta}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+            {/* Primary & Secondary CTAs */}
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Magnet padding={50} magnetStrength={2.8} maxOffset={12}>
+                <StarBorder
+                  as="a"
+                  href="/#contact"
+                  color="#8B5CF6"
+                  trailColor="#67E8F9"
+                  backgroundColor="#6D28D9"
+                  textColor="#F5F5F7"
+                  borderColor="rgba(255,255,255,0.16)"
+                  radius={12}
+                  duration={4}
+                  className="inline-flex h-12 items-center justify-center gap-2 px-7 text-sm font-semibold shadow-[0_0_32px_-6px_rgba(139,92,246,0.75)] transition-transform hover:scale-[1.01]"
+                >
+                  <span>{siteConfig.hero.primaryCta}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </StarBorder>
+              </Magnet>
+
               <Link
                 href="/#projects"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-slate-700/80 bg-[#111827]/90 px-6 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#22D3EE]/50 hover:bg-[#111827]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#11121B]/80 px-6 text-sm font-semibold text-[#F5F5F7] backdrop-blur-md transition-colors hover:border-[#67E8F9]/50 hover:bg-[#11121B]"
               >
                 {siteConfig.hero.secondaryCta}
               </Link>
-            </motion.div>
+            </div>
 
-            {/* Supporting trust indicators (strictly factual positioning, no fabricated numbers) */}
-            <motion.ul
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.24 }}
-              aria-label="Core service pillars"
-              className="mt-10 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-7 sm:grid-cols-2"
+            {/* Trust Indicators */}
+            <ul
+              aria-label="Core engineering strengths"
+              className="mt-10 grid grid-cols-1 gap-3 border-t border-white/[0.08] pt-7 sm:grid-cols-2"
             >
               {siteConfig.hero.trustIndicators.map((indicator, idx) => {
                 const Icon = trustIcons[idx % trustIcons.length];
                 return (
                   <li
                     key={indicator}
-                    className="flex items-center gap-2.5 text-sm font-medium text-slate-300"
+                    className="flex items-center gap-2.5 text-sm font-medium text-[#F5F5F7]/90"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-800 bg-[#111827] text-[#22D3EE]">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#11121B] text-[#67E8F9]">
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                     {indicator}
                   </li>
                 );
               })}
-            </motion.ul>
+            </ul>
           </div>
 
-          {/* Right column: Animated Systems Architecture Visual */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.14 }}
-            className="lg:col-span-6 xl:col-span-5"
-          >
-            <div className="glass-panel relative overflow-hidden rounded-2xl p-5 sm:p-6">
-              {/* Top window chrome */}
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
-                  <span className="ml-2 text-xs font-medium text-[#94A3B8]">
-                    Connected Business Automation Architecture
-                  </span>
-                </div>
-                <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#22D3EE]">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#22D3EE]" />
-                  Architecture Preview
+          {/* Right Column: Interactive 3D AI Core + Accessible Node Selector */}
+          <div className="lg:col-span-6 xl:col-span-5">
+            <div className="glass-panel relative overflow-hidden rounded-3xl p-4 sm:p-5">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#A1A1AA]">
+                  Interactive 3D AI Core
+                </span>
+                <span className="whitespace-nowrap rounded-full border border-[#67E8F9]/30 bg-[#67E8F9]/10 px-2.5 py-0.5 font-mono-tech text-[10px] font-medium text-[#67E8F9]">
+                  Hover or Select Node
                 </span>
               </div>
 
-              {/* Interactive connected pipeline nodes */}
-              <div className="mt-5 space-y-2.5">
-                {orchestratorNodes.map((node, index) => {
-                  const Icon = node.icon;
-                  const isActive = index === activeIndex;
+              <AICoreScene
+                activeNodeId={activeNodeId}
+                onSelectNode={setActiveNodeId}
+                scrollProgress={scrollProgress}
+              />
+
+              {/* Keyboard & Touch Accessible Node Pills */}
+              <div
+                aria-label="Inspect AI core business modules"
+                className="mt-2 flex flex-wrap justify-center gap-1.5 border-t border-white/[0.08] pt-3"
+              >
+                {AI_CORE_NODES.map((node) => {
+                  const selected = activeNodeId === node.id;
                   return (
                     <button
                       key={node.id}
                       type="button"
-                      onClick={() => setActiveIndex(index)}
-                      className={`group flex w-full items-center justify-between rounded-xl border p-3 text-left transition-all duration-200 ${
-                        isActive
-                          ? `${node.border} bg-[#111827] shadow-[0_0_24px_-12px_rgba(99,102,241,0.55)]`
-                          : "border-slate-800/80 bg-[#080B12]/70 hover:border-slate-700"
+                      onClick={() => setActiveNodeId(node.id)}
+                      aria-pressed={selected}
+                      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                        selected
+                          ? "border-[#67E8F9]/60 bg-[#6D28D9] text-white"
+                          : "border-white/[0.08] bg-[#0A0B12] text-[#A1A1AA] hover:border-[#8B5CF6]/50 hover:text-white"
                       }`}
                     >
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${node.border} ${node.bg} ${node.accent}`}
-                        >
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-semibold text-[#F8FAFC]">
-                            {node.label}
-                          </p>
-                          <p className="text-xs text-[#94A3B8]">{node.sub}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`text-[11px] font-medium ${
-                            isActive ? "text-[#22D3EE]" : "text-slate-400"
-                          }`}
-                        >
-                          0{index + 1}
-                        </span>
-                        <CheckCircle2
-                          className={`h-4 w-4 transition-opacity ${
-                            isActive
-                              ? "text-[#22D3EE] opacity-100"
-                              : "text-slate-600 opacity-40"
-                          }`}
-                          aria-hidden="true"
-                        />
-                      </div>
+                      {node.label}
                     </button>
                   );
                 })}
               </div>
-
-              {/* Active node explanation bar */}
-              <div className="mt-4 rounded-xl border border-slate-800/90 bg-[#080B12]/90 p-3.5">
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-slate-400">
-                  <span>Active Workflow Stage</span>
-                  <span className="text-[#22D3EE]">{activeNode.label}</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                  {activeNode.detail}
-                </p>
-              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

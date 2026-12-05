@@ -1,32 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #080b12;
-  --bg-secondary: #111827;
-  --accent-primary: #6366f1;
-  --accent-secondary: #22d3ee;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --surface-card: rgba(17, 24, 39, 0.72);
+  --bg-primary: #050508;
+  --bg-secondary: #0a0b12;
+  --surface-elevated: #11121b;
+  --accent-primary: #8b5cf6;
+  --accent-primary-solid: #6d28d9;
+  --accent-secondary: #6366f1;
+  --accent-supporting: #67e8f9;
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
   --color-background: var(--bg-primary);
   --color-foreground: var(--text-primary);
-  --color-surface: var(--bg-secondary);
+  --color-surface: var(--surface-elevated);
   --color-accent: var(--accent-primary);
-  --color-cyan-accent: var(--accent-secondary);
+  --color-indigo-accent: var(--accent-secondary);
+  --color-cyan-accent: var(--accent-supporting);
   --color-muted: var(--text-secondary);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  background-color: #080b12;
-  color: #f8fafc;
+  scroll-padding-top: 6rem;
+  background-color: #050508;
+  color: #f5f5f7;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -44,8 +57,8 @@ html {
 }
 
 body {
-  background-color: #080b12;
-  color: #f8fafc;
+  background-color: #050508;
+  color: #f5f5f7;
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -58,41 +71,60 @@ h3,
 h4,
 .font-display {
   font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
-/* Subtle architectural grid background inspired by Linear/Vercel */
-.bg-architectural-grid {
+.font-mono-tech {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Spatial architectural grid */
+.bg-spatial-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
+/* Elevated obsidian glass surface */
 .glass-panel {
   background: linear-gradient(
     180deg,
-    rgba(17, 24, 39, 0.78) 0%,
-    rgba(11, 15, 25, 0.88) 100%
+    rgba(17, 18, 27, 0.84) 0%,
+    rgba(10, 11, 18, 0.92) 100%
   );
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow:
-    0 1px 0 0 rgba(248, 250, 252, 0.04) inset,
-    0 20px 50px -24px rgba(0, 0, 0, 0.75);
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset,
+    0 24px 60px -28px rgba(0, 0, 0, 0.85);
 }
 
 .glass-panel-hover {
   transition:
-    border-color 200ms ease,
-    transform 200ms ease,
-    box-shadow 200ms ease;
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .glass-panel-hover:hover {
-  border-color: rgba(99, 102, 241, 0.38);
+  border-color: rgba(139, 92, 246, 0.36);
   box-shadow:
-    0 1px 0 0 rgba(248, 250, 252, 0.06) inset,
-    0 24px 60px -24px rgba(99, 102, 241, 0.22);
+    0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+    0 28px 64px -26px rgba(139, 92, 246, 0.22);
+}
+
+.metallic-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(139, 92, 246, 0.08) 100%
+  );
+}
+
+.hero-display-title {
+  font-size: clamp(2.65rem, 5.2vw, 5.4rem);
+  line-height: 1.02;
 }
 
 /* Custom subtle scrollbars */
@@ -102,19 +134,19 @@ h4,
 }
 
 ::-webkit-scrollbar-track {
-  background: #080b12;
+  background: #050508;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2937;
+  background: #1c1e2e;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #2e324d;
 }
 
 :focus-visible {
-  outline: 2px solid #22d3ee;
+  outline: 2px solid #67e8f9;
   outline-offset: 2px;
 }

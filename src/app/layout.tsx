@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { LenisProvider } from "@/components/animations/lenis-provider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,8 +17,14 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#080B12",
+  themeColor: "#050508",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -30,7 +37,7 @@ export const metadata: Metadata = {
     template: "%s | Yogita Jha",
   },
   description:
-    "Independent AI automation engineer and full-stack developer building custom AI agents, chatbots, voice receptionists, CRM systems, and conversion websites for businesses in the USA, UK, Canada, and UAE.",
+    "Independent AI automation engineer and full-stack developer building intelligent AI agents, voice receptionists, CRM systems, and digital platforms for businesses in the USA, UK, Canada, and UAE.",
   keywords: [
     "AI automation services",
     "AI chatbot development",
@@ -51,13 +58,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.brandTitle,
     title: "Yogita Jha — AI Automation & Full-Stack Software Solutions",
     description:
-      "I build AI-powered systems, automation workflows, and scalable software that help international businesses capture leads, eliminate repetitive work, and grow.",
+      "I design and develop intelligent systems, custom AI agents, and scalable software that help businesses automate operations and grow.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Yogita Jha — AI Automation & Full-Stack Software Solutions",
     description:
-      "Custom AI agents, front-desk automation, voice receptionists, CRM pipelines, and conversion-focused web development.",
+      "Custom AI agents, front-desk automation, voice receptionists, CRM pipelines, and spatial web engineering.",
   },
   robots: {
     index: true,
@@ -112,12 +119,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#080B12] text-[#F8FAFC] selection:bg-[#6366F1]/30 selection:text-white">
+      <body className="min-h-full flex flex-col bg-[#050508] text-[#F5F5F7] selection:bg-[#8B5CF6]/35 selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#6366F1] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#6D28D9] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
@@ -125,7 +132,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <LenisProvider>{children}</LenisProvider>
+        </MotionProvider>
       </body>
     </html>
   );

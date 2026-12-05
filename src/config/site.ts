@@ -53,10 +53,9 @@ export const siteConfig = {
   navItems: [
     { label: "Home", href: "/#home" },
     { label: "Services", href: "/#services" },
+    { label: "Work", href: "/#projects" },
     { label: "Solutions", href: "/#solutions" },
-    { label: "Projects", href: "/#projects" },
     { label: "About", href: "/#about" },
-    { label: "Process", href: "/#process" },
     { label: "Contact", href: "/#contact" },
   ] satisfies NavItem[],
   contactLinks: {
@@ -98,11 +97,17 @@ export const siteConfig = {
     },
   } satisfies Record<string, ContactLinkConfig>,
   hero: {
-    headline:
-      "I Build AI-Powered Systems That Help Businesses Grow, Automate and Scale.",
+    eyebrow: "AI ENGINEERING • AUTOMATION • DIGITAL SOLUTIONS",
+    headline: "Engineering the Future of Business.",
+    rotatingHeadlines: [
+      "Intelligent AI Agents",
+      "Business Automation",
+      "Digital Experiences",
+      "Scalable Software",
+    ],
     description:
-      "I help businesses eliminate repetitive tasks, capture more leads and deliver exceptional customer experiences through intelligent AI automation, custom websites and scalable software solutions.",
-    primaryCta: "Book a Free Strategy Call",
+      "I design and develop intelligent systems that help businesses automate operations, capture opportunities and scale through technology.",
+    primaryCta: "Let's Build Something",
     secondaryCta: "Explore My Work",
     trustIndicators: [
       "AI-Powered Solutions",
@@ -112,27 +117,27 @@ export const siteConfig = {
     ],
   },
   about: {
-    headline: "Your AI & Technology Partner for Smarter Business Growth",
+    headline: "The Engineer Behind the Intelligence.",
     paragraphs: [
-      "I am an AI engineer and full-stack developer specializing in intelligent automation, custom software development and AI-powered business solutions.",
-      "I combine artificial intelligence with practical software engineering to help businesses simplify operations, improve customer engagement and build scalable digital systems.",
-      "My approach focuses on understanding business challenges first and delivering technology that creates measurable value.",
+      "I am an AI engineer and full-stack developer specializing in intelligent automation, custom software architecture, and AI-powered business systems.",
+      "I combine artificial intelligence with practical software engineering to help businesses simplify operations, accelerate response times, and build scalable digital infrastructure.",
+      "Every engagement focuses on solving real operational bottlenecks first—delivering clean, maintainable technology tailored to international business teams.",
     ],
     techStack: [
       "Python",
       "TypeScript",
       "React",
       "Next.js",
-      "FastAPI",
       "Node.js",
+      "FastAPI",
       "LangGraph",
-      "Generative AI",
       "Supabase",
       "MongoDB",
       "PostgreSQL",
-      "REST APIs",
-      "GitHub",
       "Docker",
+      "GitHub",
+      "Gemini",
+      "Groq",
     ],
   },
   whyWorkWithMe: [
@@ -180,43 +185,43 @@ export const siteConfig = {
   processSteps: [
     {
       step: "01",
-      title: "Discovery and business analysis",
+      title: "Discover",
       summary:
-        "We audit your current workflows, customer touchpoints, lead handling, and manual bottlenecks.",
+        "Understand the business, requirements and existing challenges.",
       deliverable:
-        "Clear problem map, automation opportunity shortlist, and prioritized scope.",
+        "Workflow bottleneck map, automation audit, and prioritized technical scope.",
     },
     {
       step: "02",
-      title: "Solution strategy",
+      title: "Strategize",
       summary:
-        "I design the technical architecture, user experience, integrations, and data flow tailored to your business tools.",
+        "Design the right technology and automation architecture.",
       deliverable:
-        "System blueprint, integration plan, timeline, and transparent fixed-scope proposal.",
+        "System architecture blueprint, API integration plan, and milestone schedule.",
     },
     {
       step: "03",
-      title: "Design and development",
+      title: "Build",
       summary:
-        "Iterative engineering of your frontend, AI agents, APIs, CRM connections, and admin dashboards with regular checkpoints.",
+        "Develop the solution with scalable, maintainable software.",
       deliverable:
-        "Staging environment previews, clean source repository, and milestone walkthroughs.",
+        "Production-grade TypeScript, Python, AI agent pipelines, and interactive previews.",
     },
     {
       step: "04",
-      title: "Testing and deployment",
+      title: "Validate",
       summary:
-        "End-to-end validation of edge cases, form/CRM reliability, responsiveness, SEO, and production security policies.",
+        "Test functionality, performance, usability and security.",
       deliverable:
-        "Production launch, documentation, team handoff guide, and verified integrations.",
+        "Responsive QA, validation checks, security policies, and staging walkthroughs.",
     },
     {
       step: "05",
-      title: "Ongoing support and optimization",
+      title: "Launch & Scale",
       summary:
-        "Post-launch monitoring, workflow tuning, conversion refinements, and new capability rollouts as your needs evolve.",
+        "Deploy, monitor and continuously improve the solution.",
       deliverable:
-        "Optional maintenance retainer, performance check-ins, and continuous improvements.",
+        "Live deployment, documentation, team handoff, and optional ongoing optimization.",
     },
   ],
   faqs: [

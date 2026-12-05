@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -25,14 +26,45 @@ import {
 } from "@/lib/lead-schema";
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Input, Select, Textarea } from "@/components/ui/input";
+import Magnet from "@/components/react-bits/Magnet";
+import StarBorder from "@/components/react-bits/StarBorder";
+import {
+  useMediaQuery,
+  useReducedMotionPreference,
+} from "@/hooks/use-viewport-capability";
+
+const Aurora = dynamic(
+  () => import("@/components/react-bits/Aurora"),
+  { ssr: false }
+);
 
 interface ContactSectionProps {
   preselectedService?: string;
 }
 
 export function ContactSection({ preselectedService }: ContactSectionProps) {
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const [auroraReady, setAuroraReady] = React.useState(false);
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const reducedMotion = useReducedMotionPreference();
+
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || auroraReady || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setAuroraReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "260px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [auroraReady]);
+
   const [serverResponse, setServerResponse] = React.useState<{
     type: "success" | "unconfigured" | "error";
     message: string;
@@ -139,35 +171,86 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="bg-[#080B12] py-20 sm:py-24"
+      className="relative overflow-hidden bg-[#050508] py-24 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle React Bits Aurora background on desktop (mounted lazily when scrolled near) */}
+      {auroraReady && isDesktop && !reducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] opacity-45"
+        >
+          <Aurora
+            colorStops={["#8B5CF6", "#6366F1", "#67E8F9"]}
+            amplitude={0.85}
+            blend={0.55}
+            speed={0.6}
+            opacity={0.75}
+            dpr={1.25}
+          />
+        </div>
+      )}
+
+      {/* Ambient gradient fallback */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.2)_0%,rgba(103,232,249,0.06)_50%,transparent_75%)] blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Left column: Strategy Call Positioning & Direct Channels */}
+          {/* Left Column: Cinematic Conversion Headline & Verified Direct Channels */}
           <div className="lg:col-span-5">
-            <Badge variant="indigo">Book a Strategy Call</Badge>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              Tell Me About Your Business &amp; Automation Goals
+            <Badge variant="indigo">Start Your Project</Badge>
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F5F5F7] sm:text-5xl">
+              Your Next Big Idea Starts Here.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#94A3B8]">
-              Share your current workflow challenges, website needs, or custom
-              software scope. Every inquiry goes directly to me—Yogita Jha—so
-              we can align on realistic architecture, budget, and timeline.
+            <p className="mt-4 text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+              Let&apos;s build intelligent systems that make your business
+              faster, smarter and more efficient.
             </p>
+
+            {/* Quick Engagement Options */}
+            <div className="mt-6 flex flex-wrap gap-3">
+              {contactLinks.booking.href && (
+                <a
+                  href={contactLinks.booking.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#6D28D9] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5B21B6]"
+                >
+                  <Calendar className="h-3.5 w-3.5 text-[#67E8F9]" aria-hidden="true" />
+                  Book a Free Consultation
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setValue("interestedService", "Custom Package / Multiple Services");
+                  document.getElementById("fullName")?.focus();
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#11121B]/85 px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition-colors hover:border-[#67E8F9]/50 cursor-pointer"
+              >
+                Request a Project Quote
+              </button>
+            </div>
 
             <div className="mt-8 space-y-4">
               <div className="glass-panel rounded-2xl p-5">
                 <div className="flex items-start gap-3">
-                  <Globe2 className="mt-0.5 h-5 w-5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+                  <Globe2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#67E8F9]"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+                    <h3 className="font-display text-sm font-semibold text-[#F5F5F7]">
                       International Client Availability
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A1A1AA]">
                       Supporting founders, agencies, and SMBs across the USA,
-                      UK, Canada, UAE, and worldwide with flexible consultation
-                      scheduling.
+                      UK, Canada, UAE, and globally with dedicated strategy
+                      calls.
                     </p>
                   </div>
                 </div>
@@ -175,26 +258,29 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
               <div className="glass-panel rounded-2xl p-5">
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#6366F1]" aria-hidden="true" />
+                  <ShieldCheck
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#8B5CF6]"
+                    aria-hidden="true"
+                  />
                   <div className="flex-1">
-                    <h3 className="font-display text-sm font-semibold text-[#F8FAFC]">
+                    <h3 className="font-display text-sm font-semibold text-[#F5F5F7]">
                       Direct Channels &amp; Links
                     </h3>
                     <div className="mt-3 space-y-2.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                        <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                           Email
                         </span>
                         {contactLinks.email.href ? (
                           <a
                             href={contactLinks.email.href}
-                            className="font-medium text-[#22D3EE] hover:underline"
+                            className="font-medium text-[#67E8F9] hover:underline"
                           >
                             {contactLinks.email.displayValue}
                           </a>
                         ) : (
-                          <span className="text-slate-400">
+                          <span className="text-[#A1A1AA]">
                             {contactLinks.email.displayValue}
                           </span>
                         )}
@@ -202,13 +288,13 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
                       {contactLinks.phone.href && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
                             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                             Phone
                           </span>
                           <a
                             href={contactLinks.phone.href}
-                            className="font-medium text-[#22D3EE] hover:underline"
+                            className="font-medium text-[#67E8F9] hover:underline"
                           >
                             {contactLinks.phone.displayValue}
                           </a>
@@ -216,7 +302,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       )}
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                        <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
                           <GithubIcon className="h-3.5 w-3.5" />
                           GitHub
                         </span>
@@ -224,7 +310,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                           href={contactLinks.github.href!}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-[#22D3EE] hover:underline"
+                          className="font-medium text-[#67E8F9] hover:underline"
                         >
                           github.com/yogita-06
                         </a>
@@ -232,7 +318,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
                       {contactLinks.linkedin.href && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
                             <LinkedinIcon className="h-3.5 w-3.5" />
                             LinkedIn
                           </span>
@@ -240,7 +326,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             href={contactLinks.linkedin.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-[#22D3EE] hover:underline"
+                            className="font-medium text-[#67E8F9] hover:underline"
                           >
                             linkedin.com/in/yogita06
                           </a>
@@ -249,7 +335,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
                       {contactLinks.whatsapp.href && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
                             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             WhatsApp
                           </span>
@@ -257,7 +343,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             href={contactLinks.whatsapp.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-[#22D3EE] hover:underline"
+                            className="font-medium text-[#67E8F9] hover:underline"
                           >
                             Message on WhatsApp
                           </a>
@@ -266,7 +352,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
                       {contactLinks.booking.href && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-[#94A3B8]">
+                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
                             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                             Calendly
                           </span>
@@ -274,7 +360,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             href={contactLinks.booking.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-[#22D3EE] hover:underline"
+                            className="font-medium text-[#67E8F9] hover:underline"
                           >
                             Book a Meeting
                           </a>
@@ -287,14 +373,14 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* Right column: Lead Capture Form */}
+          {/* Right Column: Clean Glass Inquiry Form (zero distracting effects on inputs) */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
-              className="glass-panel rounded-2xl p-6 sm:p-8"
+              className="glass-panel rounded-3xl p-6 backdrop-blur-xl sm:p-8"
             >
-              {/* Honeypot field for bot filtering */}
+              {/* Anti-spam honeypot */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="websiteTrap">Leave this field empty</label>
                 <input
@@ -310,9 +396,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="fullName"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
-                    Full name <span className="text-[#22D3EE]">*</span>
+                    Full name <span className="text-[#67E8F9]">*</span>
                   </label>
                   <Input
                     id="fullName"
@@ -330,9 +416,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="businessEmail"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
-                    Business email <span className="text-[#22D3EE]">*</span>
+                    Business email <span className="text-[#67E8F9]">*</span>
                   </label>
                   <Input
                     id="businessEmail"
@@ -351,9 +437,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="companyName"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
-                    Company name <span className="text-[#22D3EE]">*</span>
+                    Company name <span className="text-[#67E8F9]">*</span>
                   </label>
                   <Input
                     id="companyName"
@@ -371,9 +457,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="websiteUrl"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
-                    Website URL <span className="text-slate-400">(optional)</span>
+                    Website URL <span className="text-[#A1A1AA]">(optional)</span>
                   </label>
                   <Input
                     id="websiteUrl"
@@ -392,9 +478,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="country"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
-                    Country <span className="text-[#22D3EE]">*</span>
+                    Country <span className="text-[#67E8F9]">*</span>
                   </label>
                   <Input
                     id="country"
@@ -412,9 +498,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="interestedService"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
-                    Interested service <span className="text-[#22D3EE]">*</span>
+                    Interested service <span className="text-[#67E8F9]">*</span>
                   </label>
                   <Select
                     id="interestedService"
@@ -436,10 +522,10 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="estimatedBudget"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
                     Estimated project budget{" "}
-                    <span className="text-[#22D3EE]">*</span>
+                    <span className="text-[#67E8F9]">*</span>
                   </label>
                   <Select
                     id="estimatedBudget"
@@ -461,9 +547,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="projectTimeline"
-                    className="mb-1.5 block text-xs font-semibold text-slate-200"
+                    className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                   >
-                    Project timeline <span className="text-[#22D3EE]">*</span>
+                    Project timeline <span className="text-[#67E8F9]">*</span>
                   </label>
                   <Select
                     id="projectTimeline"
@@ -486,9 +572,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               <div className="mt-5">
                 <label
                   htmlFor="projectDescription"
-                  className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  className="mb-1.5 block text-xs font-semibold text-[#F5F5F7]"
                 >
-                  Project description <span className="text-[#22D3EE]">*</span>
+                  Project description <span className="text-[#67E8F9]">*</span>
                 </label>
                 <Textarea
                   id="projectDescription"
@@ -503,10 +589,10 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               </div>
 
               <div className="mt-5">
-                <label className="flex items-start gap-3 text-xs leading-relaxed text-[#94A3B8] cursor-pointer">
+                <label className="flex items-start gap-3 text-xs leading-relaxed text-[#A1A1AA] cursor-pointer">
                   <input
                     type="checkbox"
-                    className="mt-0.5 h-4 w-4 rounded border-slate-700 bg-[#080B12] accent-[#6366F1]"
+                    className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#050508] accent-[#8B5CF6]"
                     {...register("consentAccepted")}
                   />
                   <span>
@@ -515,7 +601,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     a consultation, in line with the{" "}
                     <a
                       href="/privacy"
-                      className="text-[#22D3EE] underline hover:text-cyan-200"
+                      className="text-[#67E8F9] underline hover:text-cyan-200"
                     >
                       Privacy Policy
                     </a>
@@ -533,13 +619,12 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 <div
                   role="status"
                   aria-live="polite"
-                  className={`mt-5 flex items-start gap-3 rounded-xl border p-4 text-xs leading-relaxed ${
-                    serverResponse.type === "success"
-                      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
-                      : serverResponse.type === "unconfigured"
+                  className={`mt-5 flex items-start gap-3 rounded-xl border p-4 text-xs leading-relaxed ${serverResponse.type === "success"
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
+                    : serverResponse.type === "unconfigured"
                       ? "border-amber-500/40 bg-amber-500/10 text-amber-200"
                       : "border-rose-500/40 bg-rose-500/10 text-rose-200"
-                  }`}
+                    }`}
                 >
                   {serverResponse.type === "success" ? (
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
@@ -551,8 +636,8 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                       {serverResponse.type === "success"
                         ? "Consultation Request Received"
                         : serverResponse.type === "unconfigured"
-                        ? "Backend Database Not Configured"
-                        : "Submission Error"}
+                          ? "Backend Database Not Configured"
+                          : "Submission Error"}
                     </p>
                     <p className="mt-1">{serverResponse.message}</p>
                   </div>
@@ -560,24 +645,39 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               )}
 
               <div className="mt-6">
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={isSubmitting}
-                  className="w-full"
+                <Magnet
+                  padding={36}
+                  magnetStrength={2.5}
+                  maxOffset={8}
+                  wrapperClassName="w-full"
+                  innerClassName="w-full"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      Submitting Inquiry...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      Book a Free Strategy Call
-                    </>
-                  )}
-                </Button>
+                  <StarBorder
+                    as="button"
+                    type="submit"
+                    disabled={isSubmitting}
+                    color="#8B5CF6"
+                    trailColor="#67E8F9"
+                    backgroundColor="#6D28D9"
+                    textColor="#F5F5F7"
+                    borderColor="rgba(255,255,255,0.16)"
+                    radius={12}
+                    duration={4}
+                    className="flex h-12 w-full items-center justify-center gap-2 text-sm font-semibold shadow-[0_0_28px_-6px_rgba(139,92,246,0.75)] cursor-pointer"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        Submitting Inquiry...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" aria-hidden="true" />
+                        Book a Free Strategy Call
+                      </>
+                    )}
+                  </StarBorder>
+                </Magnet>
               </div>
             </form>
           </div>

@@ -50,23 +50,22 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
   return (
     <section
       id="solutions"
-      className="border-b border-slate-800/70 bg-[#0B101B] py-20 sm:py-24"
+      className="border-b border-white/[0.08] bg-[#050508] py-24 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <Badge variant="cyan">Industry Solutions</Badge>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F5F5F7] sm:text-5xl">
               Intelligent Solutions Built for Your Industry
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
-              Select an industry below to explore common operational bottlenecks,
+            <p className="mt-4 text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
+              Select a vertical below to explore common operational bottlenecks,
               tailored AI architectures, and practical workflow improvements.
             </p>
           </div>
-          <p className="text-xs text-slate-400 lg:max-w-xs lg:text-right">
-            Outcomes depend on your team&apos;s workflows, response processes, and
-            implementation scope.
+          <p className="font-mono-tech text-xs text-[#A1A1AA] lg:max-w-xs lg:text-right">
+            Outcomes depend on existing operations and implementation scope.
           </p>
         </div>
 
@@ -89,14 +88,14 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
                 className={cn(
                   "flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all cursor-pointer",
                   isSelected
-                    ? "border-[#6366F1] bg-[#6366F1]/15 text-white shadow-[0_0_24px_-10px_rgba(99,102,241,0.75)]"
-                    : "border-slate-800/90 bg-[#111827]/60 text-[#94A3B8] hover:border-slate-700 hover:text-[#F8FAFC]"
+                    ? "border-[#8B5CF6] bg-[#6D28D9]/25 text-white shadow-[0_0_24px_-10px_rgba(139,92,246,0.7)]"
+                    : "border-white/[0.08] bg-[#11121B]/70 text-[#A1A1AA] hover:border-white/20 hover:text-[#F5F5F7]"
                 )}
               >
                 <Icon
                   className={cn(
                     "h-4 w-4",
-                    isSelected ? "text-[#22D3EE]" : "text-slate-400"
+                    isSelected ? "text-[#67E8F9]" : "text-[#A1A1AA]"
                   )}
                   aria-hidden="true"
                 />
@@ -108,35 +107,35 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
           })}
         </div>
 
-        {/* Selected Industry Spotlight */}
+        {/* Selected Industry Calm Architectural Panel */}
         <div
           role="tabpanel"
           aria-label={activeIndustry.name}
-          className="glass-panel mt-6 rounded-2xl p-6 sm:p-8"
+          className="glass-panel mt-6 rounded-3xl p-6 sm:p-8"
         >
-          <div className="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#22D3EE]/35 bg-[#22D3EE]/10 text-[#22D3EE]">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#67E8F9]/35 bg-[#67E8F9]/10 text-[#67E8F9]">
                 <ActiveIcon className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="font-display text-2xl font-bold text-[#F8FAFC]">
+                <h3 className="font-display text-2xl font-bold text-[#F5F5F7]">
                   {activeIndustry.name}
                 </h3>
-                <p className="text-sm text-[#94A3B8]">
+                <p className="text-sm text-[#A1A1AA]">
                   {activeIndustry.examples}
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-slate-700/80 bg-[#080B12] px-3 py-1 text-xs font-medium text-slate-300">
+              <span className="rounded-full border border-white/[0.1] bg-[#050508] px-3.5 py-1.5 font-mono-tech text-xs font-medium text-[#A1A1AA]">
                 Typical fit: {activeIndustry.recommendedPackage}
               </span>
               <Link
                 href="/#contact"
                 onClick={() => onSelectIndustry?.("AI Automation & AI Agents")}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#4338CA]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#6D28D9] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5B21B6]"
               >
                 Discuss {activeIndustry.shortName} Solution
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -145,10 +144,10 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
           </div>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
-            <div className="rounded-xl border border-slate-800/80 bg-[#080B12]/70 p-5">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#050508]/80 p-5">
               <div className="flex items-center gap-2 text-amber-300">
                 <AlertCircle className="h-4 w-4" aria-hidden="true" />
-                <h4 className="font-display text-sm font-semibold uppercase tracking-wider">
+                <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider">
                   Common Business Challenges
                 </h4>
               </div>
@@ -156,7 +155,7 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
                 {activeIndustry.challenges.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#94A3B8]"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A1A1AA]"
                   >
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400/80" />
                     <span>{item}</span>
@@ -165,10 +164,10 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
               </ul>
             </div>
 
-            <div className="rounded-xl border border-[#6366F1]/25 bg-[#6366F1]/[0.06] p-5">
-              <div className="flex items-center gap-2 text-indigo-300">
+            <div className="rounded-2xl border border-[#8B5CF6]/25 bg-[#8B5CF6]/[0.05] p-5">
+              <div className="flex items-center gap-2 text-violet-300">
                 <Cpu className="h-4 w-4" aria-hidden="true" />
-                <h4 className="font-display text-sm font-semibold uppercase tracking-wider">
+                <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider">
                   Proposed AI Solutions
                 </h4>
               </div>
@@ -176,19 +175,19 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
                 {activeIndustry.aiSolutions.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#F5F5F7]/90"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6366F1]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B5CF6]" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-xl border border-[#22D3EE]/25 bg-[#22D3EE]/[0.04] p-5">
-              <div className="flex items-center gap-2 text-[#22D3EE]">
+            <div className="rounded-2xl border border-[#67E8F9]/25 bg-[#67E8F9]/[0.04] p-5">
+              <div className="flex items-center gap-2 text-[#67E8F9]">
                 <TrendingUp className="h-4 w-4" aria-hidden="true" />
-                <h4 className="font-display text-sm font-semibold uppercase tracking-wider">
+                <h4 className="font-mono-tech text-xs font-semibold uppercase tracking-wider">
                   Potential Business Benefits
                 </h4>
               </div>
@@ -196,9 +195,9 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
                 {activeIndustry.potentialBenefits.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-200"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[#F5F5F7]/90"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE]" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#67E8F9]" />
                     <span>{item}</span>
                   </li>
                 ))}

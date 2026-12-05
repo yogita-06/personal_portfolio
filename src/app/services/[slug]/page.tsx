@@ -78,9 +78,9 @@ export default async function ServiceDetailPage({
   const summary = isCore ? service.description : resolved.landing.heroSummary;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#080B12]">
+    <div className="flex min-h-screen flex-col bg-[#050508]">
       <Navbar />
-      <main id="main-content" className="flex-1 py-12 sm:py-16">
+      <main id="main-content" className="flex-1 pb-16 pt-28 sm:pt-32">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/#services"

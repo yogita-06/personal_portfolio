@@ -1,18 +1,49 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { HeroSection } from "@/components/sections/hero-section";
-import { ServicesSection } from "@/components/sections/services-section";
-import { IndustriesSection } from "@/components/sections/industries-section";
-import { ProjectsSection } from "@/components/sections/projects-section";
-import { InteractiveDemoSection } from "@/components/sections/interactive-demo-section";
-import { AboutSection } from "@/components/sections/about-section";
-import { ProcessSection } from "@/components/sections/process-section";
-import { PackagesSection } from "@/components/sections/packages-section";
-import { FaqSection } from "@/components/sections/faq-section";
-import { ContactSection } from "@/components/sections/contact-section";
+import { WorkflowSection } from "@/components/sections/workflow-section";
+
+const ServicesSection = dynamic(() =>
+  import("@/components/sections/services-section").then(
+    (m) => m.ServicesSection
+  )
+);
+const TechEcosystemSection = dynamic(() =>
+  import("@/components/sections/tech-ecosystem-section").then(
+    (m) => m.TechEcosystemSection
+  )
+);
+const ProjectsSection = dynamic(() =>
+  import("@/components/sections/projects-section").then(
+    (m) => m.ProjectsSection
+  )
+);
+const AboutSection = dynamic(() =>
+  import("@/components/sections/about-section").then((m) => m.AboutSection)
+);
+const IndustriesSection = dynamic(() =>
+  import("@/components/sections/industries-section").then(
+    (m) => m.IndustriesSection
+  )
+);
+const ProcessSection = dynamic(() =>
+  import("@/components/sections/process-section").then((m) => m.ProcessSection)
+);
+const PackagesSection = dynamic(() =>
+  import("@/components/sections/packages-section").then(
+    (m) => m.PackagesSection
+  )
+);
+const FaqSection = dynamic(() =>
+  import("@/components/sections/faq-section").then((m) => m.FaqSection)
+);
+const ContactSection = dynamic(() =>
+  import("@/components/sections/contact-section").then((m) => m.ContactSection)
+);
 
 export function HomeClient() {
   const [selectedService, setSelectedService] = React.useState<
@@ -20,15 +51,16 @@ export function HomeClient() {
   >(undefined);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#080B12]">
+    <div className="flex min-h-screen flex-col bg-[#050508]">
       <Navbar />
       <main id="main-content" className="flex-1">
         <HeroSection />
+        <WorkflowSection />
         <ServicesSection onSelectService={setSelectedService} />
-        <IndustriesSection onSelectIndustry={setSelectedService} />
+        <TechEcosystemSection />
         <ProjectsSection />
-        <InteractiveDemoSection />
         <AboutSection />
+        <IndustriesSection onSelectIndustry={setSelectedService} />
         <ProcessSection />
         <PackagesSection onSelectQuote={setSelectedService} />
         <FaqSection />

@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#080B12]">
+    <div className="flex min-h-screen flex-col bg-[#050508]">
       <Navbar />
-      <main id="main-content" className="flex-1 py-14 sm:py-20">
+      <main id="main-content" className="flex-1 pb-20 pt-28 sm:pt-32">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <Link
             href="/"

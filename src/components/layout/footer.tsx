@@ -8,8 +8,8 @@ export function Footer() {
   const { contactLinks } = siteConfig;
 
   return (
-    <footer className="border-t border-slate-800/80 bg-[#080B12]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer className="border-t border-white/[0.08] bg-[#050508]">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">

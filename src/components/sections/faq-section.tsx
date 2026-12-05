@@ -12,15 +12,15 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="border-b border-slate-800/70 bg-[#0B101B] py-20 sm:py-24"
+      className="border-b border-white/[0.08] bg-[#0A0B12] py-24 sm:py-28"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <Badge variant="cyan">Frequently Asked Questions</Badge>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F5F5F7] sm:text-4xl">
             Clear Answers Before We Start
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#94A3B8]">
+          <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
             Everything you need to know about timelines, pricing, software
             integrations, and working together internationally.
           </p>
@@ -44,13 +44,13 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-[#F8FAFC] transition-colors hover:text-[#22D3EE] cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-[#F5F5F7] transition-colors hover:text-[#67E8F9] cursor-pointer"
                   >
                     <span className="font-display">{faq.question}</span>
                     <ChevronDown
                       className={cn(
-                        "h-5 w-5 shrink-0 text-[#94A3B8] transition-transform duration-200",
-                        isOpen && "rotate-180 text-[#22D3EE]"
+                        "h-5 w-5 shrink-0 text-[#A1A1AA] transition-transform duration-200",
+                        isOpen && "rotate-180 text-[#67E8F9]"
                       )}
                       aria-hidden="true"
                     />
@@ -61,7 +61,7 @@ export function FaqSection() {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="border-t border-slate-800/70 px-6 pb-5 pt-4 text-sm leading-relaxed text-[#94A3B8]"
+                    className="border-t border-white/[0.08] px-6 pb-5 pt-4 text-sm leading-relaxed text-[#A1A1AA]"
                   >
                     {faq.answer}
                   </div>

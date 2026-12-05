@@ -50,6 +50,7 @@ export interface PortfolioProject {
   liveUrlVerified?: boolean;
   githubUrl?: string;
   githubUrlVerified?: boolean;
+  featuredInCardSwap?: boolean;
   featuredOrder: number;
 }
 
@@ -145,6 +146,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Slot Booking",
       "CRM + Follow-up",
     ],
+    featuredInCardSwap: true,
     featuredOrder: 2,
   },
   {
@@ -219,6 +221,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Automated Follow-up",
       "Conversion Tracking",
     ],
+    featuredInCardSwap: true,
     featuredOrder: 4,
   },
   {
@@ -367,6 +370,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Citation Extraction",
       "Verified Answer",
     ],
+    featuredInCardSwap: true,
     featuredOrder: 8,
   },
   {
