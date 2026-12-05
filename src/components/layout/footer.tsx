@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MessageCircle, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, MessageCircle, ShieldCheck, ArrowUpRight, Calendar } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { siteConfig } from "@/config/site";
 import { coreServices, seoServiceLandings } from "@/config/services";
@@ -146,13 +146,26 @@ export function Footer() {
               Ready to automate manual workflows or launch a high-converting
               platform?
             </p>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/15 px-4 py-2.5 text-sm font-medium text-indigo-200 transition-colors hover:bg-[#6366F1]/25"
-            >
-              Book a Free Strategy Call
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap gap-2.5">
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/15 px-4 py-2.5 text-sm font-medium text-indigo-200 transition-colors hover:bg-[#6366F1]/25"
+              >
+                Book a Free Strategy Call
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              {contactLinks.booking.href && (
+                <a
+                  href={contactLinks.booking.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-4 py-2.5 text-sm font-medium text-[#22D3EE] transition-colors hover:bg-[#22D3EE]/20"
+                >
+                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  Schedule on Calendly
+                </a>
+              )}
+            </div>
             <div className="pt-2 text-xs text-slate-400">
               <div className="flex flex-wrap gap-4">
                 <Link href="/privacy" className="hover:text-[#94A3B8]">

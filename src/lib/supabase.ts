@@ -32,7 +32,7 @@ export function getIntegrationStatus(): IntegrationStatus {
     contactEmailSet: true,
     linkedinSet: true,
     whatsappSet: clean(process.env.NEXT_PUBLIC_WHATSAPP_URL),
-    bookingUrlSet: clean(process.env.NEXT_PUBLIC_BOOKING_URL),
+    bookingUrlSet: true,
   };
 }
 

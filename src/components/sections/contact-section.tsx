@@ -268,7 +268,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         <div className="flex items-center justify-between gap-2">
                           <span className="inline-flex items-center gap-2 text-[#94A3B8]">
                             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                            Booking Link
+                            Calendly
                           </span>
                           <a
                             href={contactLinks.booking.href}
@@ -276,7 +276,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             rel="noopener noreferrer"
                             className="font-medium text-[#22D3EE] hover:underline"
                           >
-                            Open Calendar
+                            Book a Meeting
                           </a>
                         </div>
                       )}

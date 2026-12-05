@@ -28,7 +28,9 @@ const linkedinUrl =
 const githubUrl =
   cleanEnv(process.env.NEXT_PUBLIC_GITHUB_URL) ?? "https://github.com/yogita-06";
 const whatsappNumber = cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_URL);
-const bookingUrl = cleanEnv(process.env.NEXT_PUBLIC_BOOKING_URL);
+const bookingUrl =
+  cleanEnv(process.env.NEXT_PUBLIC_BOOKING_URL) ??
+  "https://calendly.com/jhayogita06/new-meeting";
 
 export const siteConfig = {
   name: "Yogita Jha",
@@ -92,7 +94,7 @@ export const siteConfig = {
       label: "Schedule Call",
       href: bookingUrl,
       configured: Boolean(bookingUrl),
-      displayValue: bookingUrl ?? "Uses on-page Strategy Call Form",
+      displayValue: bookingUrl,
     },
   } satisfies Record<string, ContactLinkConfig>,
   hero: {
