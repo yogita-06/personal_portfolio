@@ -10,6 +10,7 @@ import {
   useTabVisible,
   useWebGLSupport,
 } from "@/hooks/use-viewport-capability";
+import { useTheme } from "@/components/providers/theme-provider";
 
 export interface CoreNodeDef {
   id: string;
@@ -109,7 +110,13 @@ function ParticleField({ count }: { count: number }) {
   );
 }
 
-function ConnectionBeams({ activeNodeId }: { activeNodeId: string | null }) {
+function ConnectionBeams({
+  activeNodeId,
+  isLight,
+}: {
+  activeNodeId: string | null;
+  isLight: boolean;
+}) {
   const lineGeometries = React.useMemo(() => {
     return AI_CORE_NODES.map((node) => {
       const geom = new THREE.BufferGeometry().setFromPoints([
@@ -133,9 +140,17 @@ function ConnectionBeams({ activeNodeId }: { activeNodeId: string | null }) {
         return (
           <lineSegments key={item.id} geometry={item.geom}>
             <lineBasicMaterial
-              color={isActive ? "#67E8F9" : item.color}
+              color={
+                isActive
+                  ? isLight
+                    ? "#0891B2"
+                    : "#67E8F9"
+                  : isLight
+                  ? "#6D28D9"
+                  : item.color
+              }
               transparent
-              opacity={isActive ? 0.9 : 0.35}
+              opacity={isActive ? 0.92 : isLight ? 0.45 : 0.35}
             />
           </lineSegments>
         );
@@ -148,10 +163,12 @@ function CoreAssembly({
   activeNodeId,
   onSelectNode,
   scrollProgress,
+  isLight,
 }: {
   activeNodeId: string | null;
   onSelectNode: (id: string | null) => void;
   scrollProgress: number;
+  isLight: boolean;
 }) {
   const rootRef = React.useRef<THREE.Group>(null);
   const floatGroupRef = React.useRef<THREE.Group>(null);
@@ -202,16 +219,16 @@ function CoreAssembly({
 
   return (
     <group ref={rootRef}>
-      {/* Central Obsidian Metallic Core */}
+      {/* Central Obsidian / Metallic Core */}
       <group ref={floatGroupRef}>
         <mesh>
           <sphereGeometry args={[0.74, 24, 24]} />
           <meshStandardMaterial
-            color="#15162B"
-            metalness={0.86}
+            color={isLight ? "#E2E8F0" : "#15162B"}
+            metalness={isLight ? 0.72 : 0.86}
             roughness={0.18}
-            emissive="#4C1D95"
-            emissiveIntensity={0.62}
+            emissive={isLight ? "#6D28D9" : "#4C1D95"}
+            emissiveIntensity={isLight ? 0.28 : 0.62}
           />
         </mesh>
 
@@ -219,12 +236,12 @@ function CoreAssembly({
         <mesh ref={innerLatticeRef}>
           <icosahedronGeometry args={[0.98, 1]} />
           <meshStandardMaterial
-            color="#8B5CF6"
+            color={isLight ? "#6D28D9" : "#8B5CF6"}
             wireframe
             transparent
-            opacity={0.44}
+            opacity={isLight ? 0.55 : 0.44}
             emissive="#6366F1"
-            emissiveIntensity={0.7}
+            emissiveIntensity={isLight ? 0.35 : 0.7}
           />
         </mesh>
 
@@ -234,7 +251,7 @@ function CoreAssembly({
           <meshBasicMaterial
             color="#8B5CF6"
             transparent
-            opacity={0.08}
+            opacity={isLight ? 0.1 : 0.08}
             depthWrite={false}
           />
         </mesh>
@@ -244,37 +261,37 @@ function CoreAssembly({
       <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.3, 0]}>
         <torusGeometry args={[1.55, 0.014, 10, 56]} />
         <meshStandardMaterial
-          color="#CBD5E1"
+          color={isLight ? "#64748B" : "#CBD5E1"}
           metalness={0.88}
           roughness={0.22}
           emissive="#6366F1"
-          emissiveIntensity={0.45}
+          emissiveIntensity={isLight ? 0.25 : 0.45}
         />
       </mesh>
 
       <mesh ref={ring2Ref} rotation={[-Math.PI / 3.5, 0.8, 0.4]}>
         <torusGeometry args={[1.92, 0.011, 10, 56]} />
         <meshStandardMaterial
-          color="#67E8F9"
+          color={isLight ? "#0891B2" : "#67E8F9"}
           metalness={0.75}
           roughness={0.22}
-          emissive="#22D3EE"
-          emissiveIntensity={0.55}
+          emissive={isLight ? "#0891B2" : "#22D3EE"}
+          emissiveIntensity={isLight ? 0.35 : 0.55}
         />
       </mesh>
 
       <mesh ref={ring3Ref} rotation={[0.45, -0.5, Math.PI / 2.6]}>
         <torusGeometry args={[2.24, 0.009, 10, 56]} />
         <meshStandardMaterial
-          color="#8B5CF6"
+          color={isLight ? "#6D28D9" : "#8B5CF6"}
           metalness={0.85}
           roughness={0.25}
           emissive="#8B5CF6"
-          emissiveIntensity={0.5}
+          emissiveIntensity={isLight ? 0.3 : 0.5}
         />
       </mesh>
 
-      <ConnectionBeams activeNodeId={activeNodeId} />
+      <ConnectionBeams activeNodeId={activeNodeId} isLight={isLight} />
 
       {/* Orbiting Business Function Nodes */}
       {AI_CORE_NODES.map((node) => {
@@ -335,6 +352,8 @@ export default function AICoreScene({
   onSelectNode,
   scrollProgress = 0,
 }: AICoreSceneProps) {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const containerRef = React.useRef<HTMLDivElement>(null);
   const inView = useInViewport(containerRef, "120px");
   const tabVisible = useTabVisible();
@@ -370,15 +389,16 @@ export default function AICoreScene({
             aria-label="Interactive 3D AI Systems Core Visualization"
             className="h-full w-full"
           >
-            <ambientLight intensity={0.5} />
+            <ambientLight intensity={isLight ? 0.95 : 0.5} />
             <pointLight position={[4, 4, 4]} intensity={24} color="#8B5CF6" />
-            <pointLight position={[-4, -3, 3]} intensity={16} color="#67E8F9" />
-            <directionalLight position={[0, 5, 2]} intensity={1.25} color="#E2E8F0" />
+            <pointLight position={[-4, -3, 3]} intensity={16} color={isLight ? "#0891B2" : "#67E8F9"} />
+            <directionalLight position={[0, 5, 2]} intensity={isLight ? 1.8 : 1.25} color="#E2E8F0" />
 
             <CoreAssembly
               activeNodeId={activeNodeId}
               onSelectNode={onSelectNode}
               scrollProgress={scrollProgress}
+              isLight={isLight}
             />
           </Canvas>
         ) : (

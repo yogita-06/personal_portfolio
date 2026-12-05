@@ -7,11 +7,14 @@ import { ArrowUpRight, Menu, X, Sparkles } from "lucide-react";
 import { gsap } from "gsap";
 import { siteConfig } from "@/config/site";
 import PillNav, { type PillNavItem } from "@/components/react-bits/PillNav";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { useTheme } from "@/components/providers/theme-provider";
 import { cn } from "@/lib/utils";
 import { useReducedMotionPreference } from "@/hooks/use-viewport-capability";
 
 export function Navbar() {
   const pathname = usePathname();
+  const { theme } = useTheme();
   const [scrolled, setScrolled] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState<string>("/#home");
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -92,7 +95,7 @@ export function Navbar() {
         className={cn(
           "mx-auto flex max-w-[1440px] items-center justify-between gap-4 rounded-2xl px-4 py-2.5 transition-all duration-300",
           scrolled
-            ? "border border-white/[0.1] bg-[#0A0B12]/80 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+            ? "border border-slate-200/80 bg-white/85 shadow-[0_18px_40px_-20px_rgba(15,23,42,0.16)] backdrop-blur-xl dark:border-white/[0.1] dark:bg-[#0A0B12]/80 dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)]"
             : "border border-transparent bg-transparent"
         )}
       >
@@ -101,7 +104,7 @@ export function Navbar() {
           href="/#home"
           className="group flex items-center gap-2.5 text-[#F5F5F7] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#67E8F9]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#8B5CF6]/45 bg-gradient-to-br from-[#8B5CF6]/30 via-[#6366F1]/20 to-[#67E8F9]/15 font-display text-sm font-bold tracking-tight text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.8)] transition-transform group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#8B5CF6]/45 bg-[#6D28D9] font-display text-sm font-bold tracking-tight text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.75)] transition-transform group-hover:scale-105 dark:bg-gradient-to-br dark:from-[#8B5CF6]/30 dark:via-[#6366F1]/20 dark:to-[#67E8F9]/15">
             YJ
           </span>
           <div className="flex flex-col leading-none">
@@ -120,7 +123,7 @@ export function Navbar() {
             items={pillItems}
             activeHref={activeHref}
             linkComponent={Link}
-            theme="dark"
+            theme={theme}
             layout="joined"
             size="md"
             surface={scrolled ? "none" : "glass"}
@@ -133,8 +136,10 @@ export function Navbar() {
           />
         </div>
 
-        {/* Right: Premium Book a Call CTA (Desktop) & Mobile Staggered Menu Trigger */}
-        <div className="flex items-center gap-3">
+        {/* Right: Theme Toggle, Book a Call CTA (Desktop) & Mobile Staggered Menu Trigger */}
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+
           <Link
             href="/#contact"
             className="hidden h-10 items-center gap-2 rounded-xl border border-white/[0.14] bg-[#6D28D9] px-4 text-sm font-semibold text-white shadow-[0_0_26px_-6px_rgba(139,92,246,0.75)] transition-all hover:bg-[#5B21B6] lg:inline-flex"

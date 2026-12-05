@@ -16,6 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import LogoLoop, { type LogoItem } from "@/components/react-bits/LogoLoop";
+import { useTheme } from "@/components/providers/theme-provider";
 
 interface TechBrand {
   name: string;
@@ -41,6 +42,7 @@ const TECHNOLOGIES: TechBrand[] = [
 ];
 
 export function TechEcosystemSection() {
+  const { theme } = useTheme();
   const logoItems: LogoItem[] = React.useMemo(
     () =>
       TECHNOLOGIES.map((tech) => {
@@ -97,7 +99,7 @@ export function TechEcosystemSection() {
             pauseOnHover
             hoverSpeed={0}
             fadeOut
-            fadeOutColor="#0A0B12"
+            fadeOutColor={theme === "light" ? "#F1F5F9" : "#0A0B12"}
             fadeOutWidth={80}
             scaleOnHover
             ariaLabel="Technologies used in projects"

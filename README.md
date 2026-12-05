@@ -5,7 +5,7 @@ Interactive 3D portfolio and client acquisition platform built for **Yogita Jha 
 ## Technology Stack
 
 - **Framework**: Next.js 16 (App Router) + TypeScript
-- **Styling & Typography**: Tailwind CSS v4, custom `shadcn/ui` primitives, Space Grotesk + Inter + Geist Mono (`next/font/google`)
+- **Styling & Typography**: Tailwind CSS v4 (Light & Dark mode via `ThemeProvider` + `ThemeToggle`), custom `shadcn/ui` primitives, Space Grotesk + Inter + Geist Mono (`next/font/google`)
 - **3D & Shaders**: Three.js, React Three Fiber (`@react-three/fiber`), and custom WebGL2 shaders
 - **Interactive UI Components**: Customized TypeScript + Tailwind components from [React Bits](https://reactbits.dev/get-started/index) (`PillNav`, `SplitText`, `RotatingText`, `Magnet`, `StarBorder`, `LogoLoop`, `MagicBento`, `SpotlightCard`, `CardSwap`, `TiltedCard`, `ScrollReveal`, `AnimatedContent`, `ScrollStack`, `Lanyard`, `Aurora`)
 - **Motion & Smooth Scroll**: GSAP + ScrollTrigger, Framer Motion (`prefers-reduced-motion` aware), and Lenis

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import SpotlightCard from "@/components/react-bits/SpotlightCard";
 import AnimatedContent from "@/components/react-bits/AnimatedContent";
 import { ServiceMiniatureVisual } from "@/components/sections/service-visuals";
+import { useTheme } from "@/components/providers/theme-provider";
 
 interface ServicesSectionProps {
   onSelectService?: (serviceTitle: string) => void;
@@ -25,6 +26,7 @@ const BENTO_SPANS = [
 ];
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+  const { theme } = useTheme();
   return (
     <section
       id="services"
@@ -57,11 +59,12 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             return (
               <div key={service.id} className={colSpan}>
                 <SpotlightCard
-                  spotlightColor={idx % 2 === 0 ? "#8B5CF6" : "#67E8F9"}
-                  intensity={0.14}
+                  theme={theme}
+                  spotlightColor={idx % 2 === 0 ? "#8B5CF6" : "#0891B2"}
+                  intensity={theme === "light" ? 0.12 : 0.14}
                   spotlightSize={290}
                   borderGlow={0.75}
-                  className="h-full rounded-2xl border border-white/[0.08] !bg-[#11121B] !p-6"
+                  className="h-full rounded-2xl !p-6"
                 >
                   <div
                     className={`flex h-full flex-col justify-between gap-5 ${

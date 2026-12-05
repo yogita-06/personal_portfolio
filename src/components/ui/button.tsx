@@ -10,13 +10,13 @@ const buttonVariants = cva(
         primary:
           "bg-[#4F46E5] text-white shadow-[0_0_24px_-6px_rgba(99,102,241,0.65)] hover:bg-[#4338CA] hover:shadow-[0_0_28px_-4px_rgba(99,102,241,0.85)] active:scale-[0.99]",
         secondary:
-          "border border-slate-700/80 bg-[#111827]/90 text-[#F8FAFC] hover:border-[#6366F1]/60 hover:bg-[#111827]",
+          "border border-slate-300 bg-white text-slate-900 hover:border-[#6D28D9]/60 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-[#11121B]/90 dark:text-[#F5F5F7] dark:hover:border-[#8B5CF6]/60 dark:hover:bg-[#11121B]",
         outline:
-          "border border-slate-700/70 bg-transparent text-[#F8FAFC] hover:border-slate-500 hover:bg-slate-800/40",
+          "border border-slate-300 bg-transparent text-slate-900 hover:border-slate-400 hover:bg-slate-100 dark:border-slate-700/70 dark:text-[#F5F5F7] dark:hover:border-slate-500 dark:hover:bg-slate-800/40",
         ghost:
-          "text-[#94A3B8] hover:bg-slate-800/50 hover:text-[#F8FAFC]",
+          "text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-[#A1A1AA] dark:hover:bg-slate-800/50 dark:hover:text-[#F5F5F7]",
         cyan:
-          "bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/35 hover:bg-[#22D3EE]/25",
+          "border border-cyan-600/30 bg-cyan-50 text-cyan-800 hover:bg-cyan-100 dark:bg-[#22D3EE]/15 dark:text-[#22D3EE] dark:border-[#22D3EE]/35 dark:hover:bg-[#22D3EE]/25",
       },
       size: {
         sm: "h-9 px-3.5 text-xs",

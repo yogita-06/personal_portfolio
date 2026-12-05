@@ -33,6 +33,7 @@ import {
   useMediaQuery,
   useReducedMotionPreference,
 } from "@/hooks/use-viewport-capability";
+import { useTheme } from "@/components/providers/theme-provider";
 
 const Aurora = dynamic(
   () => import("@/components/react-bits/Aurora"),
@@ -45,6 +46,7 @@ interface ContactSectionProps {
 
 export function ContactSection({ preselectedService }: ContactSectionProps) {
   const sectionRef = React.useRef<HTMLElement>(null);
+  const { theme } = useTheme();
   const [auroraReady, setAuroraReady] = React.useState(false);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   const reducedMotion = useReducedMotionPreference();
@@ -186,7 +188,8 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
             amplitude={0.85}
             blend={0.55}
             speed={0.6}
-            opacity={0.75}
+            lightMode={theme === "light"}
+            opacity={theme === "light" ? 0.4 : 0.75}
             dpr={1.25}
           />
         </div>
@@ -656,10 +659,11 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     as="button"
                     type="submit"
                     disabled={isSubmitting}
+                    theme={theme}
                     color="#8B5CF6"
-                    trailColor="#67E8F9"
+                    trailColor={theme === "light" ? "#0891B2" : "#67E8F9"}
                     backgroundColor="#6D28D9"
-                    textColor="#F5F5F7"
+                    textColor="#FFFFFF"
                     borderColor="rgba(255,255,255,0.16)"
                     radius={12}
                     duration={4}

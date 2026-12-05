@@ -25,8 +25,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useMediaQuery } from "@/hooks/use-viewport-capability";
+import { useTheme } from "@/components/providers/theme-provider";
 
 export function ProjectsSection() {
+  const { theme } = useTheme();
   const [selectedCategory, setSelectedCategory] = React.useState<
     "All" | ProjectCategory
   >("All");
@@ -220,7 +222,7 @@ export function ProjectsSection() {
                     skewAmount={5}
                     delay={4800}
                     pauseOnHover
-                    theme="dark"
+                    theme={theme}
                     onChange={(idx) => setFeaturedIndex(idx)}
                   >
                     {featuredProjects.map((proj) => (

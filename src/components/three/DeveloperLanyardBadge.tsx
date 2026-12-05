@@ -9,13 +9,22 @@ import {
   useReducedMotionPreference,
   useWebGLSupport,
 } from "@/hooks/use-viewport-capability";
+import { useTheme, type ThemeMode } from "@/components/providers/theme-provider";
 
 const Lanyard = dynamic(
   () => import("@/components/react-bits/Lanyard"),
-  { ssr: false }
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full items-center justify-center text-xs font-medium text-[#A1A1AA]">
+        Initializing 3D Badge...
+      </div>
+    ),
+  }
 );
 
-function generateBadgeTextures(): { front: string; back: string } {
+function generateBadgeTextures(theme: ThemeMode): { front: string; back: string } {
+  const isLight = theme === "light";
   const makeSide = (isBack: boolean) => {
     const canvas = document.createElement("canvas");
     canvas.width = 720;
@@ -23,23 +32,26 @@ function generateBadgeTextures(): { front: string; back: string } {
     const ctx = canvas.getContext("2d");
     if (!ctx) return "";
 
-    // Dark obsidian metallic gradient
     const bg = ctx.createLinearGradient(0, 0, 720, 1020);
-    bg.addColorStop(0, "#151624");
-    bg.addColorStop(0.55, "#0B0C14");
-    bg.addColorStop(1, "#050508");
+    if (isLight) {
+      bg.addColorStop(0, "#FFFFFF");
+      bg.addColorStop(0.55, "#F8FAFC");
+      bg.addColorStop(1, "#EEF2FF");
+    } else {
+      bg.addColorStop(0, "#151624");
+      bg.addColorStop(0.55, "#0B0C14");
+      bg.addColorStop(1, "#050508");
+    }
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 720, 1020);
 
-    // Subtle radial violet glow
     const glow = ctx.createRadialGradient(540, 180, 20, 540, 180, 460);
-    glow.addColorStop(0, "rgba(139, 92, 246, 0.28)");
+    glow.addColorStop(0, isLight ? "rgba(109, 40, 217, 0.14)" : "rgba(139, 92, 246, 0.28)");
     glow.addColorStop(1, "rgba(139, 92, 246, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, 720, 1020);
 
-    // Subtle grid lines
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
+    ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.06)" : "rgba(255, 255, 255, 0.045)";
     ctx.lineWidth = 1;
     for (let x = 60; x < 720; x += 60) {
       ctx.beginPath();
@@ -54,47 +66,42 @@ function generateBadgeTextures(): { front: string; back: string } {
       ctx.stroke();
     }
 
-    // Inner metallic border frame
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+    ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255, 255, 255, 0.14)";
     ctx.lineWidth = 2;
     ctx.strokeRect(36, 36, 648, 948);
 
-    // Monogram pill
-    ctx.fillStyle = "rgba(139, 92, 246, 0.22)";
+    ctx.fillStyle = isLight ? "rgba(109, 40, 217, 0.12)" : "rgba(139, 92, 246, 0.22)";
     ctx.fillRect(68, 128, 104, 104);
-    ctx.strokeStyle = "rgba(139, 92, 246, 0.7)";
+    ctx.strokeStyle = isLight ? "rgba(109, 40, 217, 0.55)" : "rgba(139, 92, 246, 0.7)";
     ctx.strokeRect(68, 128, 104, 104);
 
-    ctx.fillStyle = "#F5F5F7";
+    ctx.fillStyle = isLight ? "#0F172A" : "#F5F5F7";
     ctx.font = "bold 46px sans-serif";
     ctx.fillText("YJ", 90, 196);
 
-    // Top status pill
-    ctx.fillStyle = "#67E8F9";
+    ctx.fillStyle = isLight ? "#0E7490" : "#67E8F9";
     ctx.font = "600 20px monospace";
     ctx.fillText(isBack ? "ARCHITECTURE & LINKS" : "INDEPENDENT PARTNER", 204, 174);
-    ctx.fillStyle = "#A1A1AA";
+    ctx.fillStyle = isLight ? "#475569" : "#A1A1AA";
     ctx.font = "500 18px sans-serif";
     ctx.fillText("USA • UK • Canada • UAE", 204, 210);
 
     if (!isBack) {
-      // Name & Titles
-      ctx.fillStyle = "#F5F5F7";
+      ctx.fillStyle = isLight ? "#0F172A" : "#F5F5F7";
       ctx.font = "bold 62px sans-serif";
       ctx.fillText("Yogita Jha", 68, 400);
 
-      ctx.fillStyle = "#8B5CF6";
+      ctx.fillStyle = "#6D28D9";
       ctx.fillRect(68, 434, 96, 4);
 
-      ctx.fillStyle = "#E4E4E7";
+      ctx.fillStyle = isLight ? "#1E293B" : "#E4E4E7";
       ctx.font = "600 32px sans-serif";
       ctx.fillText("AI Engineer", 68, 515);
       ctx.fillText("Automation Specialist", 68, 565);
-      ctx.fillStyle = "#A1A1AA";
+      ctx.fillStyle = isLight ? "#475569" : "#A1A1AA";
       ctx.font = "500 28px sans-serif";
       ctx.fillText("Full-Stack Developer", 68, 615);
 
-      // Capability chips
       const chips = [
         "AI Agents & LangGraph",
         "Voice & Front Desk AI",
@@ -102,23 +109,23 @@ function generateBadgeTextures(): { front: string; back: string } {
       ];
       chips.forEach((chip, idx) => {
         const y = 700 + idx * 66;
-        ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+        ctx.fillStyle = isLight ? "rgba(15, 23, 42, 0.04)" : "rgba(255, 255, 255, 0.04)";
         ctx.fillRect(68, y, 584, 48);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+        ctx.strokeStyle = isLight ? "rgba(15, 23, 42, 0.1)" : "rgba(255, 255, 255, 0.1)";
         ctx.strokeRect(68, y, 584, 48);
-        ctx.fillStyle = "#67E8F9";
+        ctx.fillStyle = isLight ? "#0E7490" : "#67E8F9";
         ctx.font = "500 22px monospace";
         ctx.fillText(`0${idx + 1}`, 88, y + 32);
-        ctx.fillStyle = "#F5F5F7";
+        ctx.fillStyle = isLight ? "#0F172A" : "#F5F5F7";
         ctx.font = "500 22px sans-serif";
         ctx.fillText(chip, 144, y + 32);
       });
 
-      ctx.fillStyle = "#A1A1AA";
+      ctx.fillStyle = isLight ? "#475569" : "#A1A1AA";
       ctx.font = "500 18px monospace";
       ctx.fillText("DRAG OR CLICK BADGE TO FLIP", 68, 946);
     } else {
-      ctx.fillStyle = "#F5F5F7";
+      ctx.fillStyle = isLight ? "#0F172A" : "#F5F5F7";
       ctx.font = "bold 40px sans-serif";
       ctx.fillText("Core Delivery Focus", 68, 360);
 
@@ -133,8 +140,18 @@ function generateBadgeTextures(): { front: string; back: string } {
         "jhayogita06@gmail.com",
       ];
       lines.forEach((line, idx) => {
-        ctx.fillStyle = line.includes("@") || line.includes("com/") ? "#67E8F9" : "#A1A1AA";
-        ctx.font = line.includes("@") || line.includes("com/") ? "600 24px monospace" : "500 25px sans-serif";
+        ctx.fillStyle =
+          line.includes("@") || line.includes("com/")
+            ? isLight
+              ? "#0E7490"
+              : "#67E8F9"
+            : isLight
+            ? "#475569"
+            : "#A1A1AA";
+        ctx.font =
+          line.includes("@") || line.includes("com/")
+            ? "600 24px monospace"
+            : "500 25px sans-serif";
         ctx.fillText(line, 68, 440 + idx * 54);
       });
     }
@@ -150,6 +167,7 @@ function generateBadgeTextures(): { front: string; back: string } {
 
 export function DeveloperLanyardBadge() {
   const hostRef = React.useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
   const [enteredView, setEnteredView] = React.useState(false);
   const isClient = useIsClient();
   const isMobile = useMediaQuery("(max-width: 1023px)");
@@ -176,8 +194,8 @@ export function DeveloperLanyardBadge() {
   const textures = React.useMemo(() => {
     if (!enteredView || !isClient || isMobile || reducedMotion || !webglSupported)
       return null;
-    return generateBadgeTextures();
-  }, [enteredView, isClient, isMobile, reducedMotion, webglSupported]);
+    return generateBadgeTextures(theme);
+  }, [enteredView, isClient, isMobile, reducedMotion, webglSupported, theme]);
 
   if (isMobile || reducedMotion || !webglSupported || !textures) {
     return (
@@ -244,8 +262,8 @@ export function DeveloperLanyardBadge() {
         metal="silver"
         anchor="center"
         intro={false}
-        cardColor="#0B0C14"
-        strapColor="#0A0B12"
+        cardColor={theme === "light" ? "#FFFFFF" : "#0B0C14"}
+        strapColor={theme === "light" ? "#1E293B" : "#0A0B12"}
         strapWidth={0.28}
         size={1.04}
         breeze={0.3}

@@ -11,6 +11,7 @@ import RotatingText from "@/components/react-bits/RotatingText";
 import Magnet from "@/components/react-bits/Magnet";
 import StarBorder from "@/components/react-bits/StarBorder";
 import { useReducedMotionPreference } from "@/hooks/use-viewport-capability";
+import { useTheme } from "@/components/providers/theme-provider";
 
 const AICoreScene = dynamic(
   () => import("@/components/three/AICoreScene"),
@@ -28,6 +29,7 @@ const trustIcons = [Cpu, Layers, Workflow, Globe2];
 
 export function HeroSection() {
   const sectionRef = React.useRef<HTMLElement>(null);
+  const { theme } = useTheme();
   const [activeNodeId, setActiveNodeId] = React.useState<string | null>(
     "ai-agents"
   );
@@ -134,10 +136,11 @@ export function HeroSection() {
                 <StarBorder
                   as="a"
                   href="/#contact"
+                  theme={theme}
                   color="#8B5CF6"
-                  trailColor="#67E8F9"
+                  trailColor={theme === "light" ? "#0891B2" : "#67E8F9"}
                   backgroundColor="#6D28D9"
-                  textColor="#F5F5F7"
+                  textColor="#FFFFFF"
                   borderColor="rgba(255,255,255,0.16)"
                   radius={12}
                   duration={4}
