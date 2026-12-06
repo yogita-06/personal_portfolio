@@ -267,27 +267,23 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   />
                   <div className="flex-1">
                     <h3 className="font-display text-sm font-semibold text-[#F5F5F7]">
-                      Direct Channels &amp; Links
+                      Direct Contact
                     </h3>
                     <div className="mt-3 space-y-2.5 text-xs">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
-                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                          Email
-                        </span>
-                        {contactLinks.email.href ? (
+                      {contactLinks.email.href && (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
+                            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                            Email
+                          </span>
                           <a
                             href={contactLinks.email.href}
                             className="font-medium text-[#67E8F9] hover:underline"
                           >
                             {contactLinks.email.displayValue}
                           </a>
-                        ) : (
-                          <span className="text-[#A1A1AA]">
-                            {contactLinks.email.displayValue}
-                          </span>
-                        )}
-                      </div>
+                        </div>
+                      )}
 
                       {contactLinks.phone.href && (
                         <div className="flex items-center justify-between gap-2">
@@ -304,71 +300,52 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         </div>
                       )}
 
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
-                          <GithubIcon className="h-3.5 w-3.5" />
-                          GitHub
-                        </span>
-                        <a
-                          href={contactLinks.github.href!}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium text-[#67E8F9] hover:underline"
-                        >
-                          github.com/yogita-06
-                        </a>
-                      </div>
-
-                      {contactLinks.linkedin.href && (
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
-                            <LinkedinIcon className="h-3.5 w-3.5" />
-                            LinkedIn
-                          </span>
+                      <div className="flex flex-wrap items-center gap-4 border-t border-white/[0.08] pt-3">
+                        {contactLinks.linkedin.href && (
                           <a
                             href={contactLinks.linkedin.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-[#67E8F9] hover:underline"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#67E8F9] hover:underline"
                           >
-                            linkedin.com/in/yogita06
+                            <LinkedinIcon className="h-3.5 w-3.5" />
+                            <span>LinkedIn</span>
                           </a>
-                        </div>
-                      )}
-
-                      {contactLinks.whatsapp.href && (
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
-                            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                            WhatsApp
-                          </span>
+                        )}
+                        {contactLinks.github.href && (
                           <a
-                            href={contactLinks.whatsapp.href}
+                            href={contactLinks.github.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-[#67E8F9] hover:underline"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#67E8F9] hover:underline"
                           >
-                            Message on WhatsApp
+                            <GithubIcon className="h-3.5 w-3.5" />
+                            <span>GitHub</span>
                           </a>
-                        </div>
-                      )}
-
-                      {contactLinks.booking.href && (
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-2 text-[#A1A1AA]">
-                            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                            Calendly
-                          </span>
+                        )}
+                        {contactLinks.booking.href && (
                           <a
                             href={contactLinks.booking.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-[#67E8F9] hover:underline"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#67E8F9] hover:underline"
                           >
-                            Book a Meeting
+                            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Calendly</span>
                           </a>
-                        </div>
-                      )}
+                        )}
+                        {contactLinks.whatsapp.href && (
+                          <a
+                            href={contactLinks.whatsapp.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#67E8F9] hover:underline"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>WhatsApp</span>
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
