@@ -356,6 +356,14 @@ export function AdminDashboardClient({
                 ready: integrationStatus.contactEmailSet,
               },
               {
+                label: "Gmail Auto-Email Alerts",
+                ready: integrationStatus.emailNotifyReady,
+              },
+              {
+                label: "WhatsApp Auto-Alerts",
+                ready: integrationStatus.whatsappNotifyReady,
+              },
+              {
                 label: "LinkedIn Link",
                 ready: integrationStatus.linkedinSet,
               },

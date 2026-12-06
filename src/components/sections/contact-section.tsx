@@ -40,6 +40,35 @@ const Aurora = dynamic(
   { ssr: false }
 );
 
+function buildWhatsAppShareUrl(
+  baseHref: string | null,
+  values: LeadFormValues
+): string | null {
+  if (!baseHref) return null;
+  const text = [
+    "Hi Yogita, I just submitted a consultation request:",
+    `Name: ${values.fullName}`,
+    `Email: ${values.businessEmail}`,
+    `Company: ${values.companyName}`,
+    `Country: ${values.country}`,
+    values.websiteUrl ? `Website: ${values.websiteUrl}` : null,
+    `Service: ${values.interestedService}`,
+    `Budget: ${values.estimatedBudget}`,
+    `Timeline: ${values.projectTimeline}`,
+    `Project: ${values.projectDescription}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  try {
+    const url = new URL(baseHref);
+    url.searchParams.set("text", text);
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 interface ContactSectionProps {
   preselectedService?: string;
 }
@@ -70,6 +99,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
   const [serverResponse, setServerResponse] = React.useState<{
     type: "success" | "unconfigured" | "error";
     message: string;
+    whatsappShareHref?: string | null;
+    emailSent?: boolean;
+    whatsappSent?: boolean;
   } | null>(null);
 
   const {
@@ -140,11 +172,19 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
         return;
       }
 
+      const whatsappShareHref = buildWhatsAppShareUrl(
+        siteConfig.contactLinks.whatsapp.href,
+        values
+      );
+
       setServerResponse({
         type: "success",
         message:
           data?.message ||
           "Thank you! Your consultation request has been securely recorded. I will review your details and reply shortly.",
+        whatsappShareHref,
+        emailSent: Boolean(data?.notifications?.emailSent),
+        whatsappSent: Boolean(data?.notifications?.whatsappSent),
       });
       reset({
         fullName: "",
@@ -600,26 +640,51 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   role="status"
                   aria-live="polite"
                   className={`mt-5 flex items-start gap-3 rounded-xl border p-4 text-xs leading-relaxed ${serverResponse.type === "success"
-                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200"
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200"
                     : serverResponse.type === "unconfigured"
-                      ? "border-amber-500/40 bg-amber-500/10 text-amber-200"
-                      : "border-rose-500/40 bg-rose-500/10 text-rose-200"
+                      ? "border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-200"
+                      : "border-rose-500/40 bg-rose-500/10 text-rose-900 dark:text-rose-200"
                     }`}
                 >
                   {serverResponse.type === "success" ? (
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   ) : (
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                   )}
-                  <div>
-                    <p className="font-semibold">
-                      {serverResponse.type === "success"
-                        ? "Consultation Request Received"
-                        : serverResponse.type === "unconfigured"
-                          ? "Backend Database Not Configured"
-                          : "Submission Error"}
-                    </p>
-                    <p className="mt-1">{serverResponse.message}</p>
+                  <div className="space-y-2.5">
+                    <div>
+                      <p className="font-semibold">
+                        {serverResponse.type === "success"
+                          ? "Consultation Request Received"
+                          : serverResponse.type === "unconfigured"
+                            ? "Backend Database Not Configured"
+                            : "Submission Error"}
+                      </p>
+                      <p className="mt-1">{serverResponse.message}</p>
+                      {serverResponse.type === "success" && (
+                        <p className="mt-1 text-[11px] opacity-85">
+                          {serverResponse.emailSent
+                            ? "A copy of your request was also emailed automatically."
+                            : "Saved securely to the inquiry database."}
+                          {serverResponse.whatsappSent
+                            ? " Instant WhatsApp notification dispatched."
+                            : ""}
+                        </p>
+                      )}
+                    </div>
+
+                    {serverResponse.type === "success" &&
+                      serverResponse.whatsappShareHref && (
+                        <a
+                          href={serverResponse.whatsappShareHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/45 bg-emerald-600 px-3.5 py-2 text-[11px] font-semibold text-white transition-colors hover:bg-emerald-700"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          Share Request on WhatsApp
+                        </a>
+                      )}
                   </div>
                 </div>
               )}

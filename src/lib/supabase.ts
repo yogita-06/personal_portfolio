@@ -7,6 +7,8 @@ export interface IntegrationStatus {
   leadCaptureReady: boolean;
   adminAuthReady: boolean;
   contactEmailSet: boolean;
+  emailNotifyReady: boolean;
+  whatsappNotifyReady: boolean;
   linkedinSet: boolean;
   whatsappSet: boolean;
   bookingUrlSet: boolean;
@@ -30,6 +32,15 @@ export function getIntegrationStatus(): IntegrationStatus {
       supabaseUrlSet &&
       supabaseServiceKeySet,
     contactEmailSet: true,
+    emailNotifyReady:
+      clean(process.env.GMAIL_APP_PASSWORD) &&
+      (clean(process.env.GMAIL_USER) ||
+        clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL)),
+    whatsappNotifyReady:
+      (clean(process.env.CALLMEBOT_API_KEY) &&
+        (clean(process.env.WHATSAPP_NOTIFY_PHONE) ||
+          clean(process.env.NEXT_PUBLIC_CONTACT_PHONE))) ||
+      clean(process.env.LEAD_WEBHOOK_URL),
     linkedinSet: true,
     whatsappSet: clean(process.env.NEXT_PUBLIC_WHATSAPP_URL),
     bookingUrlSet: true,

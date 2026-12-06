@@ -29,7 +29,12 @@ const linkedinUrl =
   "https://www.linkedin.com/in/yogita06/";
 const githubUrl =
   cleanEnv(process.env.NEXT_PUBLIC_GITHUB_URL) ?? "https://github.com/yogita-06";
-const whatsappNumber = cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_URL);
+const rawWhatsapp = cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_URL);
+const whatsappNumber = rawWhatsapp
+  ? rawWhatsapp.startsWith("http://") || rawWhatsapp.startsWith("https://")
+    ? rawWhatsapp
+    : `https://wa.me/${rawWhatsapp.replace(/[^\d]/g, "")}`
+  : null;
 const bookingUrl =
   cleanEnv(process.env.NEXT_PUBLIC_BOOKING_URL) ??
   "https://calendly.com/jhayogita06/new-meeting";

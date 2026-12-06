@@ -5,6 +5,7 @@ import {
   createSupabaseServerClient,
   getIntegrationStatus,
 } from "@/lib/supabase";
+import { sendLeadNotifications } from "@/lib/notifications";
 
 // Ephemeral in-memory protections for single-instance spam & duplicate bursts
 const recentFingerprints = new Map<string, number>();
@@ -141,11 +142,12 @@ export async function POST(request: Request) {
     }
   }
 
+  const normalizedWebsite = normalizeUrl(data.websiteUrl);
   const { error: insertError } = await supabase.from("leads").insert({
     full_name: data.fullName,
     business_email: data.businessEmail.toLowerCase(),
     company_name: data.companyName,
-    website_url: normalizeUrl(data.websiteUrl),
+    website_url: normalizedWebsite,
     country: data.country,
     interested_service: data.interestedService,
     estimated_budget: data.estimatedBudget,
@@ -169,11 +171,25 @@ export async function POST(request: Request) {
 
   recentFingerprints.set(fingerprint, now);
 
+  const notifications = await sendLeadNotifications({
+    fullName: data.fullName,
+    businessEmail: data.businessEmail.toLowerCase(),
+    companyName: data.companyName,
+    websiteUrl: normalizedWebsite,
+    country: data.country,
+    interestedService: data.interestedService,
+    estimatedBudget: data.estimatedBudget,
+    projectTimeline: data.projectTimeline,
+    projectDescription: data.projectDescription,
+    submittedAt: new Date(now).toISOString(),
+  });
+
   return NextResponse.json(
     {
       ok: true,
       message:
         "Thank you! Your inquiry has been saved securely. I will review your scope and respond personally.",
+      notifications,
     },
     { status: 201 }
   );
