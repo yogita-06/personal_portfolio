@@ -53,7 +53,9 @@ async function sendGmailNotification(
     process.env.GMAIL_USER?.trim() ||
     process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ||
     "";
-  const gmailAppPassword = process.env.GMAIL_APP_PASSWORD?.trim() || "";
+  const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || "")
+    .replace(/\s+/g, "")
+    .trim();
   const recipient =
     process.env.LEAD_NOTIFICATION_EMAIL?.trim() || gmailUser;
 
