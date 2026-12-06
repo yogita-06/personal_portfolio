@@ -363,8 +363,8 @@ export function InteractiveDemoSection() {
                 className={cn(
                   "rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer",
                   sc.id === scenarioId
-                    ? "border-[#6366F1] bg-[#6366F1]/20 text-white"
-                    : "border-slate-800 bg-[#111827] text-[#94A3B8] hover:text-white"
+                    ? "border-[#4F46E5] bg-[#4F46E5] text-white dark:border-[#6366F1] dark:bg-[#6366F1]/20 dark:text-white"
+                    : "border-slate-800 bg-[#111827] text-[#94A3B8] hover:text-slate-950 dark:hover:text-white"
                 )}
               >
                 {sc.label}

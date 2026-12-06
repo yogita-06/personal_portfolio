@@ -13,7 +13,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#6366F1]/40 bg-gradient-to-br from-[#6366F1]/25 to-[#22D3EE]/15 text-sm font-bold text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#6D28D9]/40 bg-[#6D28D9] text-sm font-bold text-white dark:border-[#6366F1]/40 dark:bg-gradient-to-br dark:from-[#6366F1]/25 dark:to-[#22D3EE]/15">
                 YJ
               </span>
               <div>
@@ -36,7 +36,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-[#6D28D9] dark:hover:text-white"
                 >
                   <GithubIcon className="h-4 w-4" />
                 </a>
@@ -47,7 +47,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-[#6D28D9] dark:hover:text-white"
                 >
                   <LinkedinIcon className="h-4 w-4" />
                 </a>
@@ -56,7 +56,7 @@ export function Footer() {
                 <a
                   href={contactLinks.email.href}
                   aria-label="Send email"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-[#6D28D9] dark:hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -65,7 +65,7 @@ export function Footer() {
                 <a
                   href={contactLinks.phone.href}
                   aria-label="Call phone number"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-[#6D28D9] dark:hover:text-white"
                 >
                   <Phone className="h-4 w-4" />
                 </a>
@@ -76,7 +76,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp contact"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-[#111827] text-[#94A3B8] transition-colors hover:border-[#6366F1]/60 hover:text-[#6D28D9] dark:hover:text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                 </a>

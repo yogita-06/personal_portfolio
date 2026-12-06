@@ -286,7 +286,7 @@ export function ProjectsSection() {
                       "rounded-full border px-4 py-2 text-xs font-semibold transition-all cursor-pointer",
                       active
                         ? "border-[#8B5CF6] bg-[#6D28D9] text-white shadow-[0_0_20px_-6px_rgba(139,92,246,0.75)]"
-                        : "border-white/[0.08] bg-[#11121B]/80 text-[#A1A1AA] hover:border-white/25 hover:text-white"
+                        : "border-white/[0.08] bg-[#11121B]/80 text-[#A1A1AA] hover:border-white/25 hover:text-slate-950 dark:hover:text-white"
                     )}
                   >
                     {category}

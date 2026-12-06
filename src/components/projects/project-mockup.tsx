@@ -110,7 +110,7 @@ export function ProjectMockup({
             <div className="flex h-full flex-col justify-between gap-2">
               <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#080B12] p-2">
                 <div>
-                  <p className="font-semibold text-white">Conversion Funnel</p>
+                  <p className="font-semibold text-slate-950 dark:text-white">Conversion Funnel</p>
                   <p className="text-[9px] text-slate-400">
                     Hero CTA &rarr; Qualification &rarr; CRM
                   </p>

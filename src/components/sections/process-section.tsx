@@ -33,31 +33,31 @@ function ProcessCardBody({
     <div className="grid h-full items-center gap-6 lg:grid-cols-12">
       <div className="lg:col-span-8">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#8B5CF6]/45 bg-[#6D28D9]/25 text-[#67E8F9]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-200 bg-violet-100 text-[#0E7490] dark:border-[#8B5CF6]/45 dark:bg-[#6D28D9]/25 dark:text-[#67E8F9]">
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] text-[#67E8F9]">
+          <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] text-[#0E7490] dark:text-[#67E8F9]">
             Step {step.step} &mdash; {step.title}
           </span>
         </div>
 
-        <h3 className="mt-4 font-display text-2xl font-bold text-[#F5F5F7] sm:text-3xl">
+        <h3 className="mt-4 font-display text-2xl font-bold text-slate-950 dark:text-[#F5F5F7] sm:text-3xl">
           {step.title}
         </h3>
-        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
+        <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-[#A1A1AA] sm:text-base">
           {step.summary}
         </p>
 
-        <div className="mt-5 inline-flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#050508]/85 px-4 py-3">
+        <div className="mt-5 inline-flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/[0.08] dark:bg-[#050508]/85">
           <CheckCircle2
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#67E8F9]"
+            className="mt-0.5 h-4 w-4 shrink-0 text-[#0E7490] dark:text-[#67E8F9]"
             aria-hidden="true"
           />
           <div>
-            <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#8B5CF6]">
+            <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#6D28D9] dark:text-[#8B5CF6]">
               Client Deliverable
             </span>
-            <p className="mt-0.5 text-xs text-[#F5F5F7]/90">
+            <p className="mt-0.5 text-xs text-slate-800 dark:text-[#F5F5F7]/90">
               {step.deliverable}
             </p>
           </div>
@@ -66,12 +66,12 @@ function ProcessCardBody({
 
       {/* Large Architectural Step Numeral & Subtle Visual */}
       <div className="hidden items-center justify-end lg:col-span-4 lg:flex">
-        <div className="relative flex h-44 w-44 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#050508]/90">
+        <div className="relative flex h-44 w-44 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50/90 dark:border-white/[0.08] dark:bg-[#050508]/90">
           <div
             aria-hidden="true"
             className="absolute inset-4 rounded-full border border-dashed border-[#8B5CF6]/30"
           />
-          <span className="font-display text-6xl font-bold tracking-tighter text-white/15">
+          <span className="font-display text-6xl font-bold tracking-tighter text-slate-300 dark:text-white/15">
             {step.step}
           </span>
         </div>
@@ -116,7 +116,7 @@ export function ProcessSection() {
               {siteConfig.processSteps.map((step, idx) => (
                 <ScrollStackItem
                   key={step.step}
-                  itemClassName="min-h-[260px] !bg-[#11121B]"
+                  itemClassName="min-h-[260px]"
                 >
                   <ProcessCardBody step={step} index={idx} />
                 </ScrollStackItem>
@@ -133,7 +133,7 @@ export function ProcessSection() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[27px] top-7 h-3 w-3 rounded-full border-2 border-[#67E8F9] bg-[#050508]"
+                  className="absolute -left-[27px] top-7 h-3 w-3 rounded-full border-2 border-[#0E7490] bg-white dark:border-[#67E8F9] dark:bg-[#050508]"
                 />
                 <ProcessCardBody step={step} index={idx} />
               </li>

@@ -72,13 +72,13 @@ const CARD_SHADOW = [
 
 export const ScrollStackItem = ({ children, itemClassName = '', style }: ScrollStackItemProps) => (
   <div
-    className={`relative box-border w-full origin-top rounded-[28px] border border-white/[0.08] bg-[#11121B] p-7 sm:p-9 text-[#F5F5F7] will-change-transform ${itemClassName}`.trim()}
+    className={`relative box-border w-full origin-top rounded-[28px] border border-slate-200/90 bg-white p-7 sm:p-9 text-slate-900 will-change-transform dark:border-white/[0.08] dark:bg-[#11121B] dark:text-[#F5F5F7] ${itemClassName}`.trim()}
     style={{ boxShadow: CARD_SHADOW, ...style }}
   >
     {children}
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 rounded-[inherit] bg-black opacity-[var(--scroll-stack-dim,0)]"
+      className="pointer-events-none absolute inset-0 rounded-[inherit] bg-slate-900/15 opacity-[var(--scroll-stack-dim,0)] dark:bg-black"
     />
   </div>
 );

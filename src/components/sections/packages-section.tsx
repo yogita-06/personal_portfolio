@@ -60,7 +60,7 @@ export function PackagesSection({ onSelectQuote }: PackagesSectionProps) {
                   <span className="font-mono-tech text-xs uppercase tracking-wider text-[#A1A1AA]">
                     Starting at
                   </span>
-                  <span className="font-display text-4xl font-bold text-white">
+                  <span className="font-display text-4xl font-bold text-slate-950 dark:text-white">
                     {pkg.startingPrice}
                   </span>
                 </div>
@@ -98,7 +98,7 @@ export function PackagesSection({ onSelectQuote }: PackagesSectionProps) {
                     "inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all",
                     pkg.highlighted
                       ? "bg-[#6D28D9] text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.75)] hover:bg-[#5B21B6]"
-                      : "border border-white/[0.12] bg-[#0A0B12] text-white hover:border-[#8B5CF6]"
+                      : "border border-slate-200 bg-slate-100 text-slate-900 hover:border-[#8B5CF6] dark:border-white/[0.12] dark:bg-[#0A0B12] dark:text-white"
                   )}
                 >
                   {pkg.ctaLabel}

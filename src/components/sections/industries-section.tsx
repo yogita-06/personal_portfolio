@@ -88,8 +88,8 @@ export function IndustriesSection({ onSelectIndustry }: IndustriesSectionProps) 
                 className={cn(
                   "flex flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all cursor-pointer",
                   isSelected
-                    ? "border-[#8B5CF6] bg-[#6D28D9]/25 text-white shadow-[0_0_24px_-10px_rgba(139,92,246,0.7)]"
-                    : "border-white/[0.08] bg-[#11121B]/70 text-[#A1A1AA] hover:border-white/20 hover:text-[#F5F5F7]"
+                    ? "border-[#6D28D9] bg-[#6D28D9] text-white shadow-[0_0_24px_-10px_rgba(109,40,217,0.45)] dark:border-[#8B5CF6] dark:bg-[#6D28D9]/25 dark:text-white dark:shadow-[0_0_24px_-10px_rgba(139,92,246,0.7)]"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-950 dark:border-white/[0.08] dark:bg-[#11121B]/70 dark:text-[#A1A1AA] dark:hover:border-white/20 dark:hover:text-[#F5F5F7]"
                 )}
               >
                 <Icon

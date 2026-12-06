@@ -215,7 +215,7 @@ export function HeroSection() {
                       className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                         selected
                           ? "border-[#67E8F9]/60 bg-[#6D28D9] text-white"
-                          : "border-white/[0.08] bg-[#0A0B12] text-[#A1A1AA] hover:border-[#8B5CF6]/50 hover:text-white"
+                          : "border-white/[0.08] bg-[#0A0B12] text-[#A1A1AA] hover:border-[#8B5CF6]/50 hover:text-slate-950 dark:hover:text-white"
                       }`}
                     >
                       {node.label}
