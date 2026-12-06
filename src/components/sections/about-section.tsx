@@ -7,10 +7,7 @@ import {
   Repeat,
   ShieldCheck,
   LifeBuoy,
-  Mail,
-  Calendar,
 } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/badge";
 import { DeveloperLanyardBadge } from "@/components/three/DeveloperLanyardBadge";
@@ -55,50 +52,20 @@ export function AboutSection() {
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                {contactLinks.github.href && (
-                  <a
-                    href={contactLinks.github.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#11121B] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition-colors hover:border-[#8B5CF6]/60"
-                  >
-                    <GithubIcon className="h-4 w-4 text-[#67E8F9]" />
-                    GitHub
-                  </a>
-                )}
-                {contactLinks.linkedin.href && (
+              {contactLinks.linkedin.href && (
+                <p className="mt-6 text-sm text-[#A1A1AA]">
+                  Connect with me on{" "}
                   <a
                     href={contactLinks.linkedin.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#11121B] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition-colors hover:border-[#8B5CF6]/60"
+                    className="font-semibold text-[#67E8F9] underline decoration-[#67E8F9]/45 underline-offset-4 transition-colors hover:text-[#8B5CF6] hover:decoration-[#8B5CF6]"
                   >
-                    <LinkedinIcon className="h-4 w-4 text-[#67E8F9]" />
                     LinkedIn
                   </a>
-                )}
-                {contactLinks.email.href && (
-                  <a
-                    href={contactLinks.email.href}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-[#11121B] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] transition-colors hover:border-[#8B5CF6]/60"
-                  >
-                    <Mail className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
-                    Email
-                  </a>
-                )}
-                {contactLinks.booking.href && (
-                  <a
-                    href={contactLinks.booking.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#6D28D9] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5B21B6]"
-                  >
-                    <Calendar className="h-4 w-4 text-[#67E8F9]" aria-hidden="true" />
-                    Schedule via Calendly
-                  </a>
-                )}
-              </div>
+                  .
+                </p>
+              )}
 
               <div className="mt-8 border-t border-white/[0.08] pt-6">
                 <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[#A1A1AA]">

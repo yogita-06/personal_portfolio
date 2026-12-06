@@ -1,75 +1,149 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDown } from "lucide-react";
-import { siteConfig } from "@/config/site";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
+import {
+  faqCategories,
+  faqItems,
+  searchFaqItems,
+  type FaqCategoryId,
+  type FaqItem,
+} from "@/config/faq";
+import { KnowledgeOrbPanel } from "@/components/faq/knowledge-orb-panel";
+import { KnowledgeExplorer } from "@/components/faq/knowledge-explorer";
+import { KnowledgeConversionCard } from "@/components/faq/knowledge-conversion-card";
 
-export function FaqSection() {
-  const [openIndex, setOpenIndex] = React.useState<number | null>(0);
+interface FaqSectionProps {
+  onSelectService?: (service: string) => void;
+}
+
+export function FaqSection({ onSelectService }: FaqSectionProps) {
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const [inView, setInView] = React.useState(false);
+  const [activeCategoryId, setActiveCategoryId] =
+    React.useState<FaqCategoryId>("all");
+  const [query, setQuery] = React.useState("");
+  const [selectedId, setSelectedId] = React.useState<string>(faqItems[0].id);
+  const [orbPulseKey, setOrbPulseKey] = React.useState(0);
+
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { rootMargin: "120px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const matches = React.useMemo(
+    () => searchFaqItems(query, activeCategoryId),
+    [query, activeCategoryId]
+  );
+
+  const selectedItem = React.useMemo(() => {
+    const found = matches.find((entry) => entry.item.id === selectedId);
+    if (found) return found.item;
+    return matches[0]?.item ?? null;
+  }, [matches, selectedId]);
+
+  const activeCategoryMeta = React.useMemo(() => {
+    const targetCategoryId =
+      activeCategoryId !== "all"
+        ? activeCategoryId
+        : selectedItem?.categoryId ?? "all";
+    return (
+      faqCategories.find((cat) => cat.id === targetCategoryId) ??
+      faqCategories[0]
+    );
+  }, [activeCategoryId, selectedItem]);
+
+  const handleCategoryChange = (nextCategory: FaqCategoryId) => {
+    setActiveCategoryId(nextCategory);
+    const nextMatches = searchFaqItems(query, nextCategory);
+    if (nextMatches[0]) {
+      setSelectedId(nextMatches[0].item.id);
+    }
+    setOrbPulseKey((prev) => prev + 1);
+  };
+
+  const handleQueryChange = (nextQuery: string) => {
+    setQuery(nextQuery);
+    const nextMatches = searchFaqItems(nextQuery, activeCategoryId);
+    if (nextMatches[0]) {
+      setSelectedId(nextMatches[0].item.id);
+    }
+  };
+
+  const handleSelectItem = (item: FaqItem) => {
+    if (
+      activeCategoryId !== "all" &&
+      item.categoryId !== activeCategoryId
+    ) {
+      setActiveCategoryId("all");
+    }
+    setSelectedId(item.id);
+    setOrbPulseKey((prev) => prev + 1);
+  };
+
+  const scrollToContact = (service?: string) => {
+    if (service && onSelectService) {
+      onSelectService(service);
+    }
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth" });
+      window.setTimeout(() => {
+        document.getElementById("fullName")?.focus();
+      }, 450);
+    }
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="faq"
-      className="border-b border-white/[0.08] bg-[#0A0B12] py-24 sm:py-28"
+      className="relative overflow-hidden border-b border-white/[0.08] bg-[#0A0B12] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <Badge variant="cyan">Frequently Asked Questions</Badge>
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#F5F5F7] sm:text-4xl">
-            Clear Answers Before We Start
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
-            Everything you need to know about timelines, pricing, software
-            integrations, and working together internationally.
-          </p>
+      {/* Subtle architectural background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/4 h-[420px] w-[620px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.12)_0%,rgba(99,102,241,0.05)_48%,transparent_72%)] blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        {/* Asymmetric Desktop Split (~35% Left Orb Panel / ~65% Right Knowledge Explorer) */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(320px,35%)_minmax(0,1fr)] lg:gap-12">
+          <KnowledgeOrbPanel
+            activeCategory={activeCategoryMeta}
+            selectedQuestionLabel={
+              selectedItem
+                ? `Q${selectedItem.index}`
+                : activeCategoryMeta.shortLabel
+            }
+            orbPulseKey={orbPulseKey}
+            inView={inView}
+            onBookCall={() => scrollToContact(selectedItem?.ctaService)}
+          />
+
+          <KnowledgeExplorer
+            query={query}
+            onQueryChange={handleQueryChange}
+            activeCategoryId={activeCategoryId}
+            onCategoryChange={handleCategoryChange}
+            matches={matches}
+            selectedItem={selectedItem}
+            onSelectItem={handleSelectItem}
+            onConsult={(service) => scrollToContact(service)}
+          />
         </div>
 
-        <div className="mt-12 space-y-3">
-          {siteConfig.faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            const panelId = `faq-panel-${idx}`;
-            const buttonId = `faq-button-${idx}`;
-
-            return (
-              <div
-                key={faq.question}
-                className="glass-panel overflow-hidden rounded-2xl transition-colors"
-              >
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-[#F5F5F7] transition-colors hover:text-[#67E8F9] cursor-pointer"
-                  >
-                    <span className="font-display">{faq.question}</span>
-                    <ChevronDown
-                      className={cn(
-                        "h-5 w-5 shrink-0 text-[#A1A1AA] transition-transform duration-200",
-                        isOpen && "rotate-180 text-[#67E8F9]"
-                      )}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </h3>
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="border-t border-white/[0.08] px-6 pb-5 pt-4 text-sm leading-relaxed text-[#A1A1AA]"
-                  >
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        {/* Final Conversion Card */}
+        <KnowledgeConversionCard
+          onDiscussProject={() => scrollToContact(selectedItem?.ctaService)}
+        />
       </div>
     </section>
   );

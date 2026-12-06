@@ -1,3 +1,5 @@
+import { faqItems } from "@/config/faq";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -224,46 +226,8 @@ export const siteConfig = {
         "Live deployment, documentation, team handoff, and optional ongoing optimization.",
     },
   ],
-  faqs: [
-    {
-      question: "What businesses can benefit from AI automation?",
-      answer:
-        "Service businesses, clinics, agencies, real estate teams, e-commerce brands, and logistics operators see strong value whenever staff spend hours answering repetitive inquiries, qualifying leads, scheduling appointments, or copying data between tools.",
-    },
-    {
-      question: "How much does an AI automation project cost?",
-      answer:
-        "Focused projects typically start at $499 for conversion websites, $799 for AI chatbots, $999 for front desk automation, and $1,999+ for custom ERP or multi-system software. Final pricing depends on integration complexity, data volume, and custom requirements—all quotes are confirmed transparently before work begins.",
-    },
-    {
-      question: "How long does development take?",
-      answer:
-        "A high-converting website or focused chatbot usually takes 1–3 weeks. Multi-step CRM automations, voice receptionists, or custom dashboards generally take 3–6 weeks depending on third-party API access and review turnaround.",
-    },
-    {
-      question: "Can AI integrate with existing business software?",
-      answer:
-        "Yes. Most workflows are built to connect with tools you already use—such as HubSpot, Supabase, PostgreSQL, Google Calendar, WhatsApp Business APIs, Stripe, or custom REST/webhook endpoints—so your team does not have to replace everything at once.",
-    },
-    {
-      question: "Do you work with international clients?",
-      answer:
-        "Yes. I work remotely with business owners, founders, and agencies across the USA, UK, Canada, UAE, and globally, with async-friendly updates and overlapping consultation hours for live strategy calls.",
-    },
-    {
-      question: "Do you provide maintenance and support?",
-      answer:
-        "Yes. Every engagement includes a post-launch handoff window, and optional monthly support plans (starting from $99–$299/month depending on scope) cover monitoring, dependency updates, workflow adjustments, and incremental enhancements.",
-    },
-    {
-      question: "Can I request a customized solution?",
-      answer:
-        "Absolutely. The listed packages serve as clear starting baselines. During your strategy call, we can scope a tailored system combining web development, AI agents, document intelligence, and internal dashboards.",
-    },
-    {
-      question: "How do we get started?",
-      answer:
-        "Submit the consultation form below with your business goals, service interest, and timeline. I review every inquiry personally and follow up to schedule a focused 20–30 minute strategy call to map out practical next steps.",
-    },
-  ],
+  faqs: faqItems.map(({ question, answer }) => ({
+    question,
+    answer,
+  })),
 };

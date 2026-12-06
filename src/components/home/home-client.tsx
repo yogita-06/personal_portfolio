@@ -63,7 +63,7 @@ export function HomeClient() {
         <IndustriesSection onSelectIndustry={setSelectedService} />
         <ProcessSection />
         <PackagesSection onSelectQuote={setSelectedService} />
-        <FaqSection />
+        <FaqSection onSelectService={setSelectedService} />
         <ContactSection preselectedService={selectedService} />
       </main>
       <Footer />
